@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="egp_hr.EmbeddedEmployeeForm" owl="1">
+        <div class="egp-embedded-employee-form">
+            <View
+                resModel="'hr.employee'"
+                type="'form'"
+                resId="props.employeeId"
+                display="{ controlPanel: false }"
+                context="{}"
+            />
+        </div>
+    </t>
+
+</templates>
