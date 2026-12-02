@@ -446,6 +446,7 @@ class HrEmployeeInherit(models.Model):
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
 
+
     current_village = fields.Many2one('employee.village',
         string='Village', tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
