@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import fields, models, api
+from odoo import fields, models, api, _
 from dateutil.relativedelta import relativedelta
 from odoo.exceptions import ValidationError
 import datetime
@@ -30,30 +30,35 @@ class EmployeeExperience(models.Model):
         readonly=True
     )
 
-
     organization_id = fields.Many2one('employee.organization', string="Organization", tracking=True)
-    job_id = fields.Many2one('hr.job', string='Job', tracking=True)
-
-    country_id = fields.Many2one(
-        'res.country',
-        string='Country',
-        default=lambda self: self.env.ref('base.af'),
+    letter_number = fields.Char(string='Letter Number', tracking=True)
+    letter_date = fields.Date(string='Letter Date', tracking=True)
+    position_title = fields.Char(string='Position Title', tracking=True)
+    job_position_id = fields.Many2one('employee.experience.job', string='Job Position',
+        ondelete='restrict'
+    )
+    department = fields.Many2one('employee.experience.department', string='Department',
+        ondelete='restrict'
+    )
+    country_id = fields.Many2one('res.country', string='Country', default=lambda self: self.env.ref('base.af'),
         tracking=True
     )
-
-    province_id = fields.Many2one(
-        'res.country.state',
-        string='Province',
-        domain="[('country_id', '=', country_id)]",
+    province_id = fields.Many2one('res.country.state', string='Province', domain="[('country_id', '=', country_id)]",
         tracking=True
     )
-
+    district = fields.Many2one(
+        'employee.district', string="District", tracking=True, ondelete='cascade',
+        domain="[('province_id', '=?', province_id)]",
+        groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
+    )
     grade_id = fields.Many2one('employee.grade', string="Grade", tracking=True)
-
     step_id = fields.Many2one('employee.step', string="Step", tracking=True)
-
-    department = fields.Char(string='Department', tracking=True)
     status_id = fields.Many2one('employee.status', string="Status", required=True, tracking=True)
+    experience_type = fields.Selection([
+        ('formal', 'Formal'),
+        ('service', 'Service'),
+    ], string='Employment Type', required=True,
+        default='formal', tracking=True)
     job_start_date = fields.Date(string='Start Date', tracking=True)
     job_end_date = fields.Date(string='End Date', tracking=True)
     organization_type = fields.Selection([('Civil', 'Civil'), ('Military', 'Military'), ('NGO', 'NGO'),
@@ -176,6 +181,12 @@ class EmployeeGrade(models.Model):
 
     name = fields.Char(string='Grade', required=True, translate=True, unique=True, tracking=True)
 
+    position_type = fields.Selection([
+        ('civil', 'ملکي'),
+        ('military', 'نظامي'),
+        ('NTA', 'NTA'),
+    ], string='Position Type', required=True)
+
     @api.constrains('name')
     def _check_name_constraints(self):
         for record in self:
@@ -184,3 +195,69 @@ class EmployeeGrade(models.Model):
                 raise ValidationError("The Grade name must be unique!")
 
 
+class EmployeeExperienceJob(models.Model):
+    _name = 'employee.experience.job'
+    _description = 'Previous Job Position'
+    _rec_name = 'name'
+    _order = 'name'
+
+    name = fields.Char(
+        string='Job Position',
+        required=True,
+        index=True
+    )
+
+    active = fields.Boolean(
+        string='Active',
+        default=True
+    )
+
+    @api.constrains('name')
+    def _check_unique_job_position(self):
+        for record in self:
+            if not record.name:
+                continue
+
+            existing = self.search([
+                ('id', '!=', record.id),
+                ('name', '=ilike', record.name.strip())
+            ], limit=1)
+
+            if existing:
+                raise ValidationError(
+                    _("The job position '%s' already exists.") % record.name
+                )
+
+
+class EmployeeExperienceDepartment(models.Model):
+    _name = 'employee.experience.department'
+    _description = 'Previous Department'
+    _rec_name = 'name'
+    _order = 'name'
+
+    name = fields.Char(
+        string='Department',
+        required=True,
+        index=True
+    )
+
+    active = fields.Boolean(
+        string='Active',
+        default=True
+    )
+
+    @api.constrains('name')
+    def _check_unique_department(self):
+        for record in self:
+            if not record.name:
+                continue
+
+            existing = self.search([
+                ('id', '!=', record.id),
+                ('name', '=ilike', record.name.strip())
+            ], limit=1)
+
+            if existing:
+                raise ValidationError(
+                    _("The department '%s' already exists.") % record.name
+                )
