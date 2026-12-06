@@ -329,7 +329,7 @@
                 word-wrap:break-word;
             ">
 
-                <span t-field="doc.permanent_province"/>
+                <span t-field="doc.permanent_province_id"/>
 
                 <br/>
 
