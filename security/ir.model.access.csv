@@ -6,7 +6,6 @@ access_hr_reward,employee.reward,model_employee_reward,egp_hr.group_employee_off
 access_hr_retirement,employee.retirement,model_employee_retirement,egp_hr.group_employee_officers,1,1,1,1
 access_hr_retirement_reason,employee.retirement.reason,model_employee_retirement_reason,egp_hr.group_employee_officers,1,1,1,1
 access_hr_retirement_type,employee.retirement.type,model_employee_retirement_type,egp_hr.group_employee_officers,1,1,1,1
-access_hr_village,employee.village,model_employee_village,egp_hr.group_employee_officers,1,1,1,1
 access_hr_relationship,employee.relationship,model_employee_relationship,egp_hr.group_employee_officers,1,1,1,1
 access_hr_document_type,employee.document.type,model_employee_document_type,egp_hr.group_employee_officers,1,1,1,1
 access_hr_document,employee.document,model_employee_document,egp_hr.group_employee_officers,1,1,1,1
@@ -24,8 +23,7 @@ access_hr_health,employee.health,model_employee_health,egp_hr.group_employee_off
 access_hr_education,employee.education,model_employee_education,egp_hr.group_employee_officers,1,1,1,1
 access_hr_status,employee.status,model_employee_status,egp_hr.group_employee_officers,1,1,1,1
 access_hr_relatives,employee.relatives,model_employee_relatives,egp_hr.group_employee_officers,1,1,1,1
-access_hr_district,employee.district,model_employee_district,egp_hr.group_employee_officers,1,1,1,1
-access_hr_district1,employee.district,model_employee_district,base.group_user,1,1,1,1
+
 
 
 access_hr_language,employee.language,model_employee_language,egp_hr.group_employee_officers,1,1,1,1
@@ -61,7 +59,6 @@ access_hr_retirement_expert,employee.retirement,model_employee_retirement,egp_hr
 access_hr_retirement_type_expert,employee.retirement.type,model_employee_retirement_type,egp_hr.group_employee_expert,1,1,1,1
 access_hr_retirement_reason_expert,employee.retirement.reason,model_employee_retirement_reason,egp_hr.group_employee_expert,1,1,1,1
 
-access_hr_village_expert,employee.village,model_employee_village,egp_hr.group_employee_expert,1,1,1,1
 access_hr_relationship_expert,employee.relationship,model_employee_relationship,egp_hr.group_employee_expert,1,1,1,1
 access_hr_document_type_expert,employee.document.type,model_employee_document_type,egp_hr.group_employee_expert,1,1,1,1
 access_hr_document_expert,employee.document,model_employee_document,egp_hr.group_employee_expert,1,1,1,1
@@ -80,7 +77,7 @@ access_hr_education_expert,employee.education,model_employee_education,egp_hr.gr
 access_hr_education_expert,employee.education,model_employee_education,egp_hr.group_employee_expert,1,1,1,1
 access_hr_status_expert,employee.status,model_employee_status,egp_hr.group_employee_expert,1,1,1,1
 access_hr_relatives_expert,employee.relatives,model_employee_relatives,egp_hr.group_employee_expert,1,1,1,1
-access_hr_district_expert,employee.district,model_employee_district,egp_hr.group_employee_expert,1,1,1,1
+
 access_hr_language_expert,employee.language,model_employee_language,egp_hr.group_employee_expert,1,1,1,1
 access_hr_exam_expert,employee.exam,model_employee_exam,egp_hr.group_employee_expert,1,1,1,1
 access_hr_course_expert,employee.course,model_employee_course,egp_hr.group_employee_expert,1,1,1,1
