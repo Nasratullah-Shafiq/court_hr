@@ -1,0 +1,570 @@
+<templates xml:space="preserve">
+
+    <t t-name="egp_hr.EmployeeManagementFormView" owl="1">
+
+        <div class="egp-employee-management">
+
+            <!-- HEADER -->
+            <div class="egp-management-header">
+                <div>
+                    <h2>Employee Management</h2>
+                    <span>Employee Information Management System</span>
+                </div>
+
+                <div class="egp-management-employee-selector">
+                    <label>Select Employee</label>
+
+                    <select
+                            class="form-select"
+                            t-on-change="onEmployeeChange"
+                            t-att-value="state.selectedEmployee ? state.selectedEmployee.id : ''"
+                    >
+                        <option value="">Select an employee</option>
+
+                        <t t-foreach="state.employees" t-as="employee" t-key="employee.id">
+                            <option
+                                    t-att-value="employee.id"
+                                    t-esc="employee.name"
+                            />
+                        </t>
+                    </select>
+                </div>
+
+                <button
+                        type="button"
+                        class="btn btn-secondary"
+                        title="Refresh employees"
+                        t-on-click="refreshEmployees"
+                >
+                    <i class="fa fa-refresh"/>
+                </button>
+            </div>
+
+            <!-- LOADING -->
+            <t t-if="state.loading">
+                <div class="egp-management-loading">
+                    <i class="fa fa-spinner fa-spin"/>
+                    Loading employees...
+                </div>
+            </t>
+
+            <!-- ERROR -->
+            <t t-elif="state.error">
+                <div class="alert alert-danger">
+                    <t t-esc="state.error"/>
+                </div>
+            </t>
+
+            <!-- MAIN INTERFACE -->
+            <t t-else="">
+                <div class="egp-management-body">
+
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="egp-management-sidebar">
+
+                        <div class="egp-sidebar-title">
+                            <i class="fa fa-list-ul"/>
+                            Employee Sections
+                        </div>
+
+                        <nav class="egp-sidebar-navigation">
+
+                            <t t-foreach="sections" t-as="section" t-key="section.key">
+
+                                <button
+                                        type="button"
+                                        t-att-class="state.activeSection === section.key
+                                        ? 'egp-sidebar-item active'
+                                        : 'egp-sidebar-item'"
+                                        t-on-click="() => this.setSection(section.key)"
+                                >
+                                    <i t-att-class="'fa ' + section.icon"/>
+                                    <span t-esc="section.label"/>
+
+                                    <i
+                                            t-if="state.activeSection === section.key"
+                                            class="fa fa-angle-right egp-sidebar-arrow"
+                                    />
+                                </button>
+
+                            </t>
+
+                        </nav>
+                    </aside>
+
+                    <!-- RIGHT CONTENT -->
+                    <main class="egp-management-content">
+
+                        <!-- CONTENT HEADER -->
+                        <!--                        <div class="egp-content-header">-->
+                        <!--                            <div>-->
+                        <!--                                <h3 t-esc="activeSectionLabel"/>-->
+
+                        <!--                                <span t-if="state.selectedEmployee">-->
+                        <!--                                    Employee:-->
+                        <!--                                    <strong t-esc="state.selectedEmployee.name"/>-->
+                        <!--                                </span>-->
+                        <!--                            </div>-->
+                        <!--                        </div>-->
+
+                        <t t-if="!state.selectedEmployee">
+                            <div class="egp-management-empty">
+                                Please select an employee.
+                            </div>
+                        </t>
+
+                        <t t-else="">
+
+                            <!-- PERSONAL INFORMATION -->
+                            <t t-if="state.activeSection === 'personal'">
+
+                                <div class="egp-content-section">
+                                    <h4>Personal Information</h4>
+
+                                    <div class="egp-fields-grid">
+
+                                        <div class="egp-field">
+                                            <label>Employee Name</label>
+                                            <p t-esc="state.selectedEmployee.name || '-'"/>
+                                        </div>
+
+                                        <div class="egp-field">
+                                            <label>Father Name</label>
+                                            <p t-esc="state.selectedEmployee.father_name || '-'"/>
+                                        </div>
+
+                                        <div class="egp-field">
+                                            <label>Grand Father Name</label>
+                                            <p t-esc="state.selectedEmployee.grand_father_name || '-'"/>
+                                        </div>
+
+                                        <div class="egp-field">
+                                            <label>Work Mobile</label>
+                                            <p t-esc="state.selectedEmployee.mobile_phone || '-'"/>
+                                        </div>
+
+                                        <div class="egp-field">
+                                            <label>Work Phone</label>
+                                            <p t-esc="state.selectedEmployee.work_phone || '-'"/>
+                                        </div>
+
+                                        <div class="egp-field">
+                                            <label>Work Email</label>
+                                            <p t-esc="state.selectedEmployee.work_email || '-'"/>
+                                        </div>
+
+                                        <div class="egp-field">
+                                            <label>Company</label>
+                                            <p t-esc="state.selectedEmployee.company_id
+                                                ? state.selectedEmployee.company_id[1]
+                                                : '-'"/>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </t>
+
+                            <!-- EMPLOYMENT -->
+                            <t t-if="state.activeSection === 'employment'">
+
+                                <div class="egp-content-section egp-employment-section">
+
+                                    <EmbeddedEmployeeForm
+                                            employeeId="state.selectedEmployee.id"
+                                            t-key="state.selectedEmployee.id"
+                                    />
+
+                                </div>
+
+                            </t>
+
+
+                            <!-- EXPERIENCE -->
+                            <t t-if="state.activeSection === 'experience'">
+
+    <div class="egp-experience-section">
+
+        <!-- EXPERIENCE FORM -->
+        <div class="egp-content-section">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>
+                    <t t-if="state.editingExperienceId">
+                        Edit Employee Experience
+                    </t>
+                    <t t-else="">
+                        New Employee Experience
+                    </t>
+                </h4>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        t-on-click="openNewExperienceForm">
+                    <i class="fa fa-plus me-1"/>
+                    New Experience
+                </button>
+            </div>
+
+            <!-- Employee Information -->
+            <div class="mb-3">
+                <h5>Employee Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label>Employee</label>
+                        <input type="text"
+                               class="form-control"
+                               t-att-value="state.selectedEmployee.name || ''"
+                               readonly="readonly"/>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Father Name</label>
+                        <input type="text"
+                               class="form-control"
+                               t-att-value="state.selectedEmployee.father_name || ''"
+                               readonly="readonly"/>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Grand Father Name</label>
+                        <input type="text"
+                               class="form-control"
+                               t-att-value="state.selectedEmployee.grand_father_name || ''"
+                               readonly="readonly"/>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr/>
+
+            <!-- Experience Information -->
+            <h5>Experience Information</h5>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <label>Organization</label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.organization_id"
+                            t-on-change="(ev) => this.updateExperienceField('organization_id', ev.target.value)">
+                        <option value="">Select Organization</option>
+                        <t t-foreach="state.experienceOptions.organizations"
+                           t-as="item"
+                           t-key="item.id">
+                            <option t-att-value="item.id"
+                                    t-esc="item.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Organization Type</label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.organization_type"
+                            t-on-change="(ev) => this.updateExperienceField('organization_type', ev.target.value)">
+                        <option value="">Select Type</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Military">Military</option>
+                        <option value="NGO">NGO</option>
+                        <option value="international_organization">
+                            International Organization
+                        </option>
+                        <option value="united_nations">
+                            United Nations
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Job Position</label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.job_id"
+                            t-on-change="(ev) => this.updateExperienceField('job_id', ev.target.value)">
+                        <option value="">Select Job</option>
+                        <t t-foreach="state.experienceOptions.jobs"
+                           t-as="item"
+                           t-key="item.id">
+                            <option t-att-value="item.id"
+                                    t-esc="item.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Grade</label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.grade_id"
+                            t-on-change="(ev) => this.updateExperienceField('grade_id', ev.target.value)">
+                        <option value="">Select Grade</option>
+                        <t t-foreach="state.experienceOptions.grades"
+                           t-as="item"
+                           t-key="item.id">
+                            <option t-att-value="item.id"
+                                    t-esc="item.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Step</label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.step_id"
+                            t-on-change="(ev) => this.updateExperienceField('step_id', ev.target.value)">
+                        <option value="">Select Step</option>
+                        <t t-foreach="state.experienceOptions.steps"
+                           t-as="item"
+                           t-key="item.id">
+                            <option t-att-value="item.id"
+                                    t-esc="item.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Department</label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.department"
+                            t-on-change="(ev) => this.updateExperienceField('department', ev.target.value)">
+                        <option value="">Select Department</option>
+                        <t t-foreach="state.experienceOptions.departments"
+                           t-as="item"
+                           t-key="item.id">
+                            <option t-att-value="item.id"
+                                    t-esc="item.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Status <span class="text-danger">*</span></label>
+                    <select class="form-select"
+                            t-att-value="state.experienceForm.status_id"
+                            t-on-change="(ev) => this.updateExperienceField('status_id', ev.target.value)">
+                        <option value="">Select Status</option>
+                        <t t-foreach="state.experienceOptions.statuses"
+                           t-as="item"
+                           t-key="item.id">
+                            <option t-att-value="item.id"
+                                    t-esc="item.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Start Date</label>
+                    <input type="date"
+                           class="form-control"
+                           t-att-value="state.experienceForm.job_start_date"
+                           t-on-change="(ev) => this.updateExperienceField('job_start_date', ev.target.value)"/>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>End Date</label>
+                    <input type="date"
+                           class="form-control"
+                           t-att-value="state.experienceForm.job_end_date"
+                           t-on-change="(ev) => this.updateExperienceField('job_end_date', ev.target.value)"/>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Service Duration</label>
+                    <input type="text"
+                           class="form-control"
+                           t-att-value="state.experienceForm.duration_human_readable"
+                           readonly="readonly"/>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label>Remarks</label>
+                    <textarea class="form-control"
+                              rows="3"
+                              t-att-value="state.experienceForm.job_remarks"
+                              t-on-input="(ev) => this.updateExperienceField('job_remarks', ev.target.value)"/>
+                </div>
+
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-end gap-2 mt-3">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        t-on-click="openNewExperienceForm">
+                    Clear
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        t-on-click="saveExperience"
+                        t-att-disabled="state.experienceSaving">
+                    <i t-att-class="state.experienceSaving
+                        ? 'fa fa-spinner fa-spin me-1'
+                        : 'fa fa-save me-1'"/>
+                    <t t-if="state.experienceSaving">Saving...</t>
+                    <t t-else="">Save Experience</t>
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- EXPERIENCE TREE -->
+        <!--        <div class="egp-content-section mt-3">-->
+
+        <!--            <h4>Employee Experience Records</h4>-->
+
+        <!--            <t t-if="state.experienceLoading">-->
+        <!--                <div class="text-center p-3">-->
+        <!--                    <i class="fa fa-spinner fa-spin"/>-->
+        <!--                    Loading experience records...-->
+        <!--                </div>-->
+        <!--            </t>-->
+
+        <!--            <t t-elif="state.experiences.length">-->
+
+        <!--                <div class="table-responsive">-->
+
+        <!--                    <table class="table table-hover table-striped">-->
+
+        <!--                        <thead>-->
+        <!--                            <tr>-->
+        <!--                                <th>Organization</th>-->
+        <!--                                <th>Organization Type</th>-->
+        <!--                                <th>Job Position</th>-->
+        <!--                                <th>Grade</th>-->
+        <!--                                <th>Step</th>-->
+        <!--                                <th>Start Date</th>-->
+        <!--                                <th>End Date</th>-->
+        <!--                                <th>Duration</th>-->
+        <!--                                <th>Actions</th>-->
+        <!--                            </tr>-->
+        <!--                        </thead>-->
+
+        <!--                        <tbody>-->
+
+        <!--                            <t t-foreach="state.experiences"-->
+        <!--                               t-as="experience"-->
+        <!--                               t-key="experience.id">-->
+
+        <!--                                <tr>-->
+
+        <!--                                    <td t-esc="experience.organization_id-->
+        <!--                                        ? experience.organization_id[1] : '-'"/>-->
+
+        <!--                                    <td t-esc="experience.organization_type || '-'"/>-->
+
+        <!--                                    <td t-esc="experience.job_id-->
+        <!--                                        ? experience.job_id[1] : '-'"/>-->
+
+        <!--                                    <td t-esc="experience.grade_id-->
+        <!--                                        ? experience.grade_id[1] : '-'"/>-->
+
+        <!--                                    <td t-esc="experience.step_id-->
+        <!--                                        ? experience.step_id[1] : '-'"/>-->
+
+        <!--                                    <td t-esc="experience.job_start_date || '-'"/>-->
+
+        <!--                                    <td t-esc="experience.job_end_date || '-'"/>-->
+
+        <!--                                    <td t-esc="experience.duration_human_readable || '-'"/>-->
+
+        <!--                                    <td>-->
+        <!--                                        <button type="button"-->
+        <!--                                                class="btn btn-sm btn-outline-primary me-1"-->
+        <!--                                                title="Edit"-->
+        <!--                                                t-on-click="() => this.openEditExperienceForm(experience)">-->
+        <!--                                            <i class="fa fa-pencil"/>-->
+        <!--                                        </button>-->
+
+        <!--                                        <button type="button"-->
+        <!--                                                class="btn btn-sm btn-outline-danger"-->
+        <!--                                                title="Delete"-->
+        <!--                                                t-on-click="() => this.deleteExperience(experience)">-->
+        <!--                                            <i class="fa fa-trash"/>-->
+        <!--                                        </button>-->
+        <!--                                    </td>-->
+
+        <!--                                </tr>-->
+
+        <!--                            </t>-->
+
+        <!--                        </tbody>-->
+
+        <!--                    </table>-->
+
+        <!--                </div>-->
+
+        <!--            </t>-->
+
+        <!--            <t t-else="">-->
+        <!--                <div class="alert alert-info mt-3">-->
+        <!--                    No experience records found for this employee.-->
+        <!--                </div>-->
+        <!--            </t>-->
+
+        <!--        </div>-->
+
+        <div class="egp-content-section mt-3">
+
+    <h4>Employee Experience Records</h4>
+
+            <t t-if="state.experienceLoading">
+        <div class="text-center p-3">
+            <i class="fa fa-spinner fa-spin"/>
+            Loading experience records...
+        </div>
+    </t>
+
+            <t t-else="">
+        <div class="egp-embedded-experience-list">
+
+            <View
+                    resModel="'employee.experience'"
+                    type="'list'"
+                    display="{controlPanel: false}"
+                    domain="[['employee_id', '=', state.selectedEmployee.id]]"
+                    context="{'default_employee_id': state.selectedEmployee.id}"
+            />
+
+        </div>
+    </t>
+
+</div>
+
+    </div>
+
+</t>
+
+
+                            <!-- OTHER SECTIONS -->
+                            <t t-if="!['personal', 'employment', 'experience'].includes(state.activeSection)">
+
+                                <div class="egp-content-section">
+                                    <div class="egp-management-empty">
+                                        <h4 t-esc="activeSectionLabel"/>
+                                        <p>
+                                            This section will be implemented separately.
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </t>
+
+                        </t>
+
+                    </main>
+
+                </div>
+            </t>
+
+        </div>
+
+    </t>
+
+</templates>
+
+
