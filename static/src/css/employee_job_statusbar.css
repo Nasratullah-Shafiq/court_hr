@@ -1,0 +1,20 @@
+
+/* Highlight only the currently selected employee job status
+   using Odoo's primary theme color.
+*/
+
+.o_employee_job_status .o_arrow_button.o_arrow_button_current {
+    background-color: var(--o-brand-primary, #714B67) !important;
+    border-color: var(--o-brand-primary, #714B67) !important;
+    color: #ffffff !important;
+}
+
+/* Active status arrow */
+.o_employee_job_status .o_arrow_button.o_arrow_button_current:after {
+    border-left-color: var(--o-brand-primary, #714B67) !important;
+}
+
+/* Active status arrow border */
+.o_employee_job_status .o_arrow_button.o_arrow_button_current:before {
+    border-left-color: var(--o-brand-primary, #714B67) !important;
+}
