@@ -149,3 +149,6 @@ access_employee_society_expert,employee.society expert,model_employee_society,eg
 
 access_employee_major_officer,employee.major officer,model_employee_major,egp_hr.group_employee_officers,1,1,1,1
 access_employee_major_expert,employee.major expert,model_employee_major,egp_hr.group_employee_expert,1,1,1,1
+
+access_employee_experience_job_user,employee.experience.job user,model_employee_experience_job,base.group_user,1,1,1,0
+access_employee_experience_department_user,employee.experience.department user,model_employee_experience_department,base.group_user,1,1,1,0
