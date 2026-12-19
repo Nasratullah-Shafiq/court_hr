@@ -1,0 +1,19 @@
+<odoo>
+    <!-- Employee Management Client Action -->
+    <record id="action_employee_management_client"
+            model="ir.actions.client">
+        <field name="name">Employee Management</field>
+        <field name="tag">egp_hr.employee_management</field>
+        <field name="target">current</field>
+    </record>
+    <!-- Employee Management Menu -->
+    <menuitem
+        id="menu_employee_management"
+        name="Employee Management"
+        parent="hr.menu_hr_root"
+        action="action_employee_management_client"
+        sequence="62"
+        groups="base.group_system"
+    />
+</odoo>
+
