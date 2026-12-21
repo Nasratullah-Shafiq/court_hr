@@ -1,0 +1,14 @@
+
+/* Employee Notebook - Active Tab */
+
+.o_employee_notebook .nav-tabs .nav-link.active {
+    background-color: var(--o-brand-primary, #714B67) !important;
+    color: #ffffff !important;
+    border-color: var(--o-brand-primary, #714B67) !important;
+    font-weight: 600;
+}
+
+/* Hover effect for inactive tabs */
+.o_employee_notebook .nav-tabs .nav-link:not(.active):hover {
+    color: var(--o-brand-primary, #714B67);
+}

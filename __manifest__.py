@@ -60,7 +60,7 @@
         'views/egp_hr_property_views.xml',
         'views/egp_hr_work_permit_views.xml',
         'views/egp_hr_dashboard_menu.xml',
-        # 'views/egp_hr_id_card_views.xml',
+        'views/egp_hr_employee_management_views.xml',
 
         # wizard xml views
         'wizard/views/retirement_report_wizard_views.xml',
@@ -84,13 +84,27 @@
             # JavaScript
             'egp_hr/static/src/js/employee_dashboard.js',
             'egp_hr/static/src/js/qcent_many2many_attachment_preview.js',
+            'egp_hr/static/src/js/employee_management_form.js',
+            'egp_hr/static/src/js/employee_management.js',
+
+            'egp_hr/static/src/js/employee_management_model_view.js',
+
+            # 'egp_hr/static/src/js/employee_kanban_navigation.js',
 
             # XML
             'egp_hr/static/src/xml/employee_dashboard.xml',
             'egp_hr/static/src/xml/qcent_many2many_attachment_preview_template.xml',
+            'egp_hr/static/src/xml/employee_management_form.xml',
+            'egp_hr/static/src/xml/employee_management.xml',
+
+            'egp_hr/static/src/xml/employee_management_model_view.xml',
 
             # CSS
             'egp_hr/static/src/css/employee_dashboard.css',
+            'egp_hr/static/src/css/employee_management.css',
+            'egp_hr/static/src/css/employee_job_statusbar.css',
+            'egp_hr/static/src/css/employee_notebook.css',
+
         ],
     },
     "author": "Nasratullah Shafiq",

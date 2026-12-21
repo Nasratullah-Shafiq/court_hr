@@ -7,14 +7,38 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-07 05:51+0000\n"
-"PO-Revision-Date: 2026-09-07 05:51+0000\n"
+"POT-Creation-Date: 2026-12-13 10:45+0000\n"
+"PO-Revision-Date: 2026-12-13 10:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: egp_hr
+#: model:res.groups,name:egp_hr.group_arcs_employee_officers
+msgid ""
+"\n"
+"                Afghan Red Crescent Society - Employee Officer / Create All Employee Details\n"
+"            "
+msgstr ""
+
+#. module: egp_hr
+#: model:res.groups,comment:egp_hr.group_arcs_employee_officers
+msgid ""
+"\n"
+"                The user will be able to create and manage all Afghan Red Crescent Society employee details.\n"
+"            "
+msgstr ""
+
+#. module: egp_hr
+#: model:res.groups,comment:egp_hr.group_supreme_court_employee_officers
+msgid ""
+"\n"
+"                The user will be able to create and manage all Supreme Court employee details.\n"
+"            "
+msgstr ""
 
 #. module: egp_hr
 #: model:ir.actions.report,name:egp_hr.hr_employee_exclusive_report
@@ -33,6 +57,13 @@ msgstr "# ایمیل برای ارسال"
 #, python-format
 msgid "%s (copy)"
 msgstr "%s (کپی)"
+
+#. module: egp_hr
+#. odoo-python
+#: code:addons/egp_hr/models/egp_hr_employee.py:0
+#, python-format
+msgid "%s years, %s months, %s days"
+msgstr ""
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_job_view_kanban
@@ -233,7 +264,7 @@ msgstr "نوع تحصیلات"
 #. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_education_template
 msgid "<strong>Faculty:</strong>"
-msgstr ""
+msgstr "رشته تحصیلی:"
 
 #. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_promotion_template
@@ -288,6 +319,11 @@ msgid "A user cannot be linked to multiple employees in the same company."
 msgstr "یک کاربر نمی‌تواند به کارکنان متعدد در همان شرکت مرتبط باشد."
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_a1
+msgid "A1"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__listening__a1
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__reading__a1
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__speaking__a1
@@ -296,11 +332,31 @@ msgid "A1 (Beginner)"
 msgstr ""
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_a2
+msgid "A2"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__listening__a2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__reading__a2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__speaking__a2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__writing__a2
 msgid "A2 (Elementary)"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_a3
+msgid "A3"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_a4
+msgid "A4"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_a5
+msgid "A5"
 msgstr ""
 
 #. module: egp_hr
@@ -393,11 +449,6 @@ msgstr "آیا پلان کاری را تطبیق نموده است"
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_document__status__active
 msgid "Active"
 msgstr "فعال"
-
-#. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Active Employee"
-msgstr "کارمند برحال"
 
 #. modules: egp_hr, hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_appraisal__activity_ids
@@ -679,6 +730,13 @@ msgstr "علینگار"
 #: model:employee.district,name:egp_hr.district_laghman_alishing
 msgid "Alishing"
 msgstr "علی شنگ"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "All Years"
+msgstr "تمام سال ها"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.res_config_settings_view_form
@@ -998,6 +1056,7 @@ msgstr "تعداد پیوست ها"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__attachments
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__attachments
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_criminal_info_form
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
 msgid "Attachments"
 msgstr "فایل"
 
@@ -1036,12 +1095,12 @@ msgstr "کارکنان تاییدشده"
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.discuss_channel_view_form
 msgid "Auto Subscribe Departments"
-msgstr "دپارتمان‌های اشتراک خودکار"
+msgstr "دیپارتمنت‌های اشتراک خودکار"
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_discuss_channel__subscription_department_ids
 msgid "Automatically subscribe members of those departments to the channel."
-msgstr "به طور خودکار اعضای آن دپارتمان‌ها را در کانال مشترک میکند."
+msgstr "به طور خودکار اعضای آن دیپارتمنت‌ها را در کانال مشترک میکند."
 
 #. module: egp_hr
 #: model:employee.faculty,name:egp_hr.faculty_automotive_engineering
@@ -1109,6 +1168,11 @@ msgid "Azra"
 msgstr "ازره"
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_b1
+msgid "B1"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__listening__b1
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__reading__b1
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__speaking__b1
@@ -1117,11 +1181,31 @@ msgid "B1 (Intermediate)"
 msgstr ""
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_b2
+msgid "B2"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__listening__b2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__reading__b2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__speaking__b2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__writing__b2
 msgid "B2 (Upper-Intermediate)"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_b3
+msgid "B3"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_b4
+msgid "B4"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_b5
+msgid "B5"
 msgstr ""
 
 #. module: egp_hr
@@ -1428,6 +1512,11 @@ msgid "Business Management and Administration"
 msgstr "منجمنت و اداره تشبثات"
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_c1
+msgid "C1"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__listening__c1
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__reading__c1
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__speaking__c1
@@ -1436,11 +1525,31 @@ msgid "C1 (Advanced)"
 msgstr ""
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_c2
+msgid "C2"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__listening__c2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__reading__c2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__speaking__c2
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_language__writing__c2
 msgid "C2 (Proficient)"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_c3
+msgid "C3"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_c4
+msgid "C4"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_c5
+msgid "C5"
 msgstr ""
 
 #. module: egp_hr
@@ -1627,7 +1736,7 @@ msgstr "انجینری صنایع کیمیاوی نفت و گاز"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__child_ids
 msgid "Child Departments"
-msgstr "دپارتمان‌های زیرمجموعه"
+msgstr "دیپارتمنت‌های زیرمجموعه"
 
 #. module: egp_hr
 #: model:employee.district,name:egp_hr.district_chimtal
@@ -1678,7 +1787,10 @@ msgid "City"
 msgstr "شهر"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__organization_type__civil
+#, python-format
 msgid "Civil"
 msgstr "ملکی"
 
@@ -1700,10 +1812,24 @@ msgid ""
 msgstr "قورم خلص سوانح کارکنان غرض"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Civilian Employees"
+msgstr "کارمندان ملکی"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Clear"
+msgstr ""
+
+#. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_education_report_wizard_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_report_wizard_form
 msgid "Close"
-msgstr ""
+msgstr "بستن"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__coach_id
@@ -1754,7 +1880,9 @@ msgstr "رنگ پس زمینه"
 msgid "Companies"
 msgstr "شرکت‌ها"
 
-#. module: hr
+#. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:hr.field_hr_department__company_id
 #: model:ir.model.fields,field_description:hr.field_hr_employee__company_id
 #: model:ir.model.fields,field_description:hr.field_hr_employee_base__company_id
@@ -1763,6 +1891,7 @@ msgstr "شرکت‌ها"
 #: model:ir.model.fields,field_description:hr.field_hr_work_location__company_id
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_search
 #: model_terms:ir.ui.view,arch_db:hr.view_job_filter
+#, python-format
 msgid "Company"
 msgstr "شرکت"
 
@@ -2244,6 +2373,13 @@ msgstr ""
 msgid "Currency"
 msgstr "ارز"
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Current Employees"
+msgstr "کارمندان برحال"
+
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_job__no_of_employee
 msgid "Current Number of Employees"
@@ -2252,6 +2388,31 @@ msgstr "تعداد کارکنان فعلی"
 #. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_education_search
 msgid "Current Year"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_d1
+msgid "D1"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_d2
+msgid "D2"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_d3
+msgid "D3"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_d4
+msgid "D4"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_d5
+msgid "D5"
 msgstr ""
 
 #. module: egp_hr
@@ -2362,7 +2523,7 @@ msgstr "دشت قلعه"
 #. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 msgid "Date"
-msgstr ""
+msgstr "تاریخ"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_fire__date_approved
@@ -2436,6 +2597,13 @@ msgstr "دای میرداد"
 #: model:res.country.state,name:egp_hr.state_af_dykundi
 msgid "Daykundi"
 msgstr "دایکندی"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Deceased Employees"
+msgstr "کارمندان فوت شده"
 
 #. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_appraisal__appraisal_month__12
@@ -2514,6 +2682,7 @@ msgstr "دلارام"
 
 #. modules: egp_hr, hr
 #. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: code:addons/hr/static/src/components/avatar_card/avatar_card_popover_patch.xml:0
 #: code:addons/hr/static/src/components/avatar_card/avatar_card_popover_patch.xml:0
 #: model:ir.model,name:hr.model_hr_department
@@ -2564,7 +2733,7 @@ msgstr "نام دیپارتمنت"
 #: code:addons/hr/static/src/components/department_chart/department_chart.xml:0
 #, python-format
 msgid "Department Organization"
-msgstr "سازماندهی دپارتمان"
+msgstr "سازماندهی دیپارتمنت"
 
 #. module: hr
 #: model:ir.actions.act_window,name:hr.hr_department_kanban_action
@@ -2573,7 +2742,7 @@ msgstr "سازماندهی دپارتمان"
 #: model:ir.ui.menu,name:hr.menu_hr_department_tree
 #: model_terms:ir.ui.view,arch_db:hr.view_department_filter
 msgid "Departments"
-msgstr "دپارتمان‌ها"
+msgstr "دیپارتمنت‌ها"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -2613,6 +2782,13 @@ msgstr "وابسته"
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__deputy_ministry_procurement
 msgid "Deputy Ministry of Procurement"
 msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Detached Employees"
+msgstr "کارمندان منفک شده"
 
 #. module: egp_hr
 #: model:employee.organization,name:egp_hr.org_giz
@@ -2679,6 +2855,13 @@ msgstr "دیشو"
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_punishment__punishment_type__dismissal_of_duty
 msgid "Dismissal of Duty"
 msgstr "حذف بست فعلی"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Dismissed Employees"
+msgstr "کارمندان معزول"
 
 #. modules: egp_hr, hr
 #: model:ir.model.fields,field_description:egp_hr.field_education_report_line__display_name
@@ -2752,7 +2935,9 @@ msgstr ""
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_district__name
+#: model:ir.model.fields,field_description:egp_hr.field_employee_experience__district
 #: model:ir.model.fields,field_description:egp_hr.field_employee_guarantee__property_district_id
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__job_district
 msgid "District"
 msgstr "ولسوالی"
 
@@ -2841,6 +3026,31 @@ msgid "Dutch"
 msgstr "هالندی"
 
 #. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_e1
+msgid "E1"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_e2
+msgid "E2"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_e3
+msgid "E3"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_e4
+msgid "E4"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_e5
+msgid "E5"
+msgstr ""
+
+#. module: egp_hr
 #: model:res.groups,name:egp_hr.group_employee_expert
 msgid "EGP-HR Employee Expert / Create all employees detail"
 msgstr ""
@@ -2863,6 +3073,13 @@ msgstr ""
 msgid "Economic Cooperation Organization (ECO)"
 msgstr ""
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Edit Employee Experience"
+msgstr ""
+
 #. modules: egp_hr, hr
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__education_count
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
@@ -2875,7 +3092,7 @@ msgstr "تحصیل"
 #: model:ir.model.fields,field_description:egp_hr.field_education_report_wizard__education_lines
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_education_report_wizard_form
 msgid "Education Details"
-msgstr ""
+msgstr "معلومات تحصیلی"
 
 #. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_education_form
@@ -2926,11 +3143,6 @@ msgid "Educations"
 msgstr "تحصیلات"
 
 #. module: egp_hr
-#: model:employee.grade,name:egp_hr.grade_eighth_position
-msgid "Eight Position"
-msgstr "بست هشتم"
-
-#. module: egp_hr
 #: model:employee.step,name:egp_hr.eight_rank
 msgid "Eight Rank"
 msgstr "رتبه هشتم"
@@ -2939,6 +3151,11 @@ msgstr "رتبه هشتم"
 #: model:employee.step,name:egp_hr.eight_step
 msgid "Eight Step"
 msgstr "قدم هشتم"
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_eighth_position
+msgid "Eighth Position"
+msgstr "بست هشتم"
 
 #. module: egp_hr
 #: model:employee.faculty,name:egp_hr.faculty_electrical_and_electronic_engineering
@@ -2972,7 +3189,9 @@ msgid "Emergency"
 msgstr "اضطراری"
 
 #. modules: egp_hr, hr
+#. odoo-javascript
 #. odoo-python
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: code:addons/hr/models/res_partner.py:0
 #: code:addons/hr/models/res_partner.py:0 code:addons/hr/models/res_users.py:0
 #: code:addons/hr/models/res_users.py:0
@@ -3044,6 +3263,18 @@ msgstr "معلومات ارزیابی کارمندان"
 msgid "Employee Appraisals"
 msgstr "ارزیابی کارمندان"
 
+#. module: egp_hr
+#: model:ir.ui.menu,name:egp_hr.menu_employee_card_root
+msgid "Employee Card"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Employee Categories"
+msgstr "کارمندان به اساس کتگوری"
+
 #. module: hr
 #: model:ir.model,name:hr.model_hr_employee_category
 msgid "Employee Category"
@@ -3078,9 +3309,10 @@ msgid "Employee Criminal Information Pivot"
 msgstr ""
 
 #. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Employee Dead"
-msgstr "کارمند وفات شده"
+#: model:ir.actions.client,name:egp_hr.action_employee_dashboard
+#: model:ir.ui.menu,name:egp_hr.menu_employee_dashboard
+msgid "Employee Dashboard"
+msgstr "دشبورد کارمندان"
 
 #. module: egp_hr
 #: model:ir.model,name:egp_hr.model_employee_degree
@@ -3184,6 +3416,13 @@ msgid "Employee Experience Pivot"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Employee Experience Records"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.actions.act_window,name:egp_hr.action_employee_experience
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_experience_tree
 msgid "Employee Experiences"
@@ -3223,9 +3462,11 @@ msgid "Employee Fire Type"
 msgstr "نوعیت انفکاک"
 
 #. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Employee Fired"
-msgstr "کارمند منفک شده"
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Employee Gender"
+msgstr "جنسیت کارمندان"
 
 #. module: egp_hr
 #: model:ir.model,name:egp_hr.model_employee_grade
@@ -3251,6 +3492,8 @@ msgid "Employee Image"
 msgstr "عکس کارمند"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_appraisal_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_criminal_info_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_education_form
@@ -3269,13 +3512,23 @@ msgstr "عکس کارمند"
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_training_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_travel_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_work_permit_form
+#, python-format
 msgid "Employee Information"
 msgstr "معلومات کارمند"
 
 #. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Employee Job Information"
-msgstr "معلومات وظیفه کارمندان"
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Employee Information Management System"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Employee Job Status"
+msgstr "حالت وظیفه کارمندان"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__private_lang
@@ -3315,9 +3568,28 @@ msgstr ""
 msgid "Employee Major"
 msgstr ""
 
-#. module: hr
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#: model:ir.actions.client,name:egp_hr.action_employee_management_client
+#: model:ir.ui.menu,name:egp_hr.menu_employee_management
+#, python-format
+msgid "Employee Management"
+msgstr "مدیریت کارمندان"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Employee Management Dashboard"
+msgstr "داشبورد مدیریت کارمندان"
+
+#. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:hr.field_hr_employee__name
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
+#, python-format
 msgid "Employee Name"
 msgstr "نام کارمند"
 
@@ -3593,6 +3865,13 @@ msgid "Employee Reward Information"
 msgstr "معلومات مکافات کارکنان"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Employee Sections"
+msgstr ""
+
+#. module: egp_hr
 #: model:ir.model,name:egp_hr.model_employee_society
 msgid "Employee Society"
 msgstr ""
@@ -3703,16 +3982,6 @@ msgid "Employee bank account to pay salaries"
 msgstr "حساب بانکی کارمند برای پرداخت حقوق"
 
 #. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Employee is pending"
-msgstr "کارمند بی سرنوشت"
-
-#. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Employee is waiting"
-msgstr "کارمند منفصل شده"
-
-#. module: egp_hr
 #: model_terms:ir.actions.act_window,help:egp_hr.action_employee_promotion
 msgid ""
 "Employee promotions track rank changes, approvals, and official orders."
@@ -3795,7 +4064,8 @@ msgstr "معلومات شخصی کارمندان، تماس ها و ادرس ه�
 msgid "Employment Number"
 msgstr "نمبر دفتر سوانح"
 
-#. module: hr
+#. modules: egp_hr, hr
+#: model:ir.model.fields,field_description:egp_hr.field_employee_experience__experience_type
 #: model:ir.model.fields,field_description:hr.field_hr_job__contract_type_id
 #: model_terms:ir.ui.view,arch_db:hr.view_job_filter
 msgid "Employment Type"
@@ -3808,11 +4078,20 @@ msgid "Employment Types"
 msgstr "انواع اشتغال"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Employment status summary"
+msgstr "معلومات وضعیت استخدامی"
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_reward__reward_type__encouragement_of_civil_services_workers
 msgid "Encouragement of civil service workers"
 msgstr "تشویق کارمندان ملکی"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_education_report_line__education_end_date
 #: model:ir.model.fields,field_description:egp_hr.field_employee_education__education_end_date
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__job_end_date
@@ -3826,6 +4105,7 @@ msgstr "تشویق کارمندان ملکی"
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_education_template
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_retirement_template
+#, python-format
 msgid "End Date"
 msgstr "تاریخ ختم"
 
@@ -3849,6 +4129,11 @@ msgstr "جیولوجی انجینری و هایدروجیولوجی معادن"
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_exam__exam_type__english
 msgid "English"
 msgstr "انگلیسی"
+
+#. module: egp_hr
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__english_department
+msgid "English Department"
+msgstr ""
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__english_father_name
@@ -3957,13 +4242,15 @@ msgstr ""
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__experience_count
-#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__experience_ids
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
 msgid "Experience"
 msgstr "تجربه"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_experience_form
+#, python-format
 msgid "Experience Information"
 msgstr ""
 
@@ -3997,6 +4284,31 @@ msgstr "تاریخ انقضا"
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_appraisal__head_details__external_head
 msgid "External Head"
 msgstr "آمر مستقیم خارجی"
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_f1
+msgid "F1"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_f2
+msgid "F2"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_f3
+msgid "F3"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_f4
+msgid "F4"
+msgstr ""
+
+#. module: egp_hr
+#: model:employee.grade,name:egp_hr.grade_nta_f5
+msgid "F5"
+msgstr ""
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_education_report_line__faculty_id
@@ -4053,6 +4365,9 @@ msgid "Farza"
 msgstr "فرزه"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_appraisal__father_name
 #: model:ir.model.fields,field_description:egp_hr.field_employee_criminal_info__father_name
 #: model:ir.model.fields,field_description:egp_hr.field_employee_education__father_name
@@ -4075,6 +4390,7 @@ msgstr "فرزه"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__father_name
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__father_name
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
+#, python-format
 msgid "Father Name"
 msgstr "ولد"
 
@@ -4303,6 +4619,16 @@ msgid "Forestry and Natural Resources"
 msgstr "جنگلات و منابع طبیعی"
 
 #. module: egp_hr
+#: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__experience_type__formal
+msgid "Formal"
+msgstr ""
+
+#. module: egp_hr
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__formal_experience_ids
+msgid "Formal Experiences"
+msgstr ""
+
+#. module: egp_hr
 #: model:employee.grade,name:egp_hr.grade_fourth_position
 msgid "Fourth Position"
 msgstr "بست جهارم"
@@ -4378,6 +4704,13 @@ msgstr "گیلان"
 #: model:ir.model.fields,field_description:hr.field_res_users__gender
 msgid "Gender"
 msgstr "جنسیت"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Gender distribution"
+msgstr "احصاییه جنسیت"
 
 #. module: egp_hr
 #: model:employee.grade,name:egp_hr.grade_general
@@ -4558,6 +4891,8 @@ msgid "Goshta"
 msgstr "گوشته"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__grade_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_grade__name
 #: model:ir.model.fields,field_description:egp_hr.field_employee_report_line__grade_id
@@ -4565,6 +4900,7 @@ msgstr "گوشته"
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__grade_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_template
+#, python-format
 msgid "Grade"
 msgstr "بست"
 
@@ -4629,6 +4965,9 @@ msgid "Graduation Date"
 msgstr "تاریخ ختم"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_appraisal__grand_father_name
 #: model:ir.model.fields,field_description:egp_hr.field_employee_criminal_info__grand_father_name
 #: model:ir.model.fields,field_description:egp_hr.field_employee_education__grand_father_name
@@ -4651,6 +4990,7 @@ msgstr "تاریخ ختم"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__grand_father_name
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__grand_father_name
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
+#, python-format
 msgid "Grand Father Name"
 msgstr "ولدیت"
 
@@ -4732,7 +5072,7 @@ msgstr "گذرگاه نور"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_discuss_channel__subscription_department_ids
 msgid "HR Departments"
-msgstr "دپارتمان‌های منابع انسانی"
+msgstr "دیپارتمنت‌های منابع انسانی"
 
 #. module: hr
 #: model:ir.actions.server,name:hr.ir_cron_data_check_work_permit_validity_ir_actions_server
@@ -5332,7 +5672,10 @@ msgid "International Monetary Fund (IMF)"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__organization_type__international_organization
+#, python-format
 msgid "International Organization"
 msgstr "ادارات بین المللی"
 
@@ -5584,21 +5927,13 @@ msgid "Job Description"
 msgstr "شرح شغل"
 
 #. module: egp_hr
-#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__job_district
-msgid "Job District"
-msgstr "ولسوالی"
-
-#. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Job Information"
-msgstr "معلومات وظیفه"
-
-#. module: egp_hr
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 msgid "Job Location"
 msgstr "محل وظیفه"
 
 #. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model,name:hr.model_hr_job
 #: model:ir.model.fields,field_description:egp_hr.field_employee_guarantee__job_position
 #: model:ir.model.fields,field_description:hr.field_hr_employee__job_id
@@ -5609,6 +5944,7 @@ msgstr "محل وظیفه"
 #: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_profile
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 #: model_terms:ir.ui.view,arch_db:hr.view_job_filter
+#, python-format
 msgid "Job Position"
 msgstr "عنوان وظیفه"
 
@@ -5617,11 +5953,6 @@ msgstr "عنوان وظیفه"
 #: model:ir.ui.menu,name:hr.menu_view_hr_job
 msgid "Job Positions"
 msgstr "وظایف"
-
-#. module: egp_hr
-#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__job_province
-msgid "Job Province"
-msgstr "ولایت"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_report_line__job_status
@@ -6326,6 +6657,7 @@ msgid "Let's create a job position."
 msgstr "بیایید یک عنوان وظیفه ایجاد کنیم."
 
 #. module: egp_hr
+#: model:ir.model.fields,field_description:egp_hr.field_employee_experience__letter_date
 #: model:ir.model.fields,field_description:egp_hr.field_employee_training__letter_date
 #: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__letter_date
 msgid "Letter Date"
@@ -6338,6 +6670,7 @@ msgstr "شماره مکتوب"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_criminal_info__letter_no
+#: model:ir.model.fields,field_description:egp_hr.field_employee_experience__letter_number
 #: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__letter_no
 msgid "Letter Number"
 msgstr "شماره مکتوب"
@@ -6358,7 +6691,29 @@ msgstr "دگر جنرال"
 msgid "Listening"
 msgstr "مهارت فهمیدن"
 
-#. module: hr
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Loading employee statistics..."
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Loading employees..."
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Loading experience records..."
+msgstr ""
+
+#. modules: egp_hr, hr
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
 #: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_profile
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -6682,10 +7037,13 @@ msgid "Messages"
 msgstr "پیام ها"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__organization_type__military
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__category__military
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_training__training_type__military
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__category__military
+#, python-format
 msgid "Military"
 msgstr "نظامی"
 
@@ -6699,6 +7057,13 @@ msgstr "نظامی"
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
 msgid "Military Education"
 msgstr "تحصیلات نظامی"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Military Employees"
+msgstr "کارمندان نظامی"
 
 #. module: egp_hr
 #: model:employee.district,name:egp_hr.district_jowzjan_mingajik
@@ -6985,7 +7350,10 @@ msgid "Médecins Sans Frontières (MSF)"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__organization_type__ngo
+#, python-format
 msgid "NGO"
 msgstr "موسسات غیر دولتی"
 
@@ -6993,6 +7361,11 @@ msgstr "موسسات غیر دولتی"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_relatives__nic_no
 msgid "NIC No"
 msgstr "نمبر تذکره"
+
+#. module: egp_hr
+#: model:ir.model.fields.selection,name:egp_hr.selection__employee_grade__position_type__nta
+msgid "NTA"
+msgstr ""
 
 #. module: egp_hr
 #: model:employee.district,name:egp_hr.district_helmand_nad_ali
@@ -7111,11 +7484,25 @@ msgstr "نیش"
 msgid "Network Engineering"
 msgstr "انجینری شبکه"
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "New Employee Experience"
+msgstr ""
+
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_view_graph
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_view_pivot
 msgid "New Employees Over Time"
 msgstr "کارمندان جدید در طول زمان"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "New Experience"
+msgstr ""
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__newly_hired
@@ -7126,7 +7513,7 @@ msgstr "کارمندان جدید در طول زمان"
 msgid "Newly Hired"
 msgstr "استخدام جدید"
 
-#. module: egp_hr
+#. modules: egp_hr, hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_appraisal__activity_calendar_event_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_criminal_info__activity_calendar_event_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_education__activity_calendar_event_id
@@ -7145,6 +7532,7 @@ msgstr "استخدام جدید"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_training__activity_calendar_event_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_travel__activity_calendar_event_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__activity_calendar_event_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "رویداد تقویم فعالیت بعدی"
 
@@ -7513,7 +7901,7 @@ msgid ""
 "                    leaves, recruitments, etc."
 msgstr ""
 "ساختار دیپارتمنت اودو برای مدیریت تمام مدارک استفاده می شود\n"
-"                مربوط به کارکنان توسط دپارتمان‌ها: هزینه ها، برگه کارکرد زمانی،\n"
+"                مربوط به کارکنان توسط دیپارتمنت‌ها: هزینه ها، برگه کارکرد زمانی،\n"
 "                مرخصی، استخدام، و غیره."
 
 #. module: egp_hr
@@ -7615,17 +8003,23 @@ msgid "Ordinary Passport"
 msgstr "پاسپورت عادی (معمولی)"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__organization_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_guarantee__organization_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_organization__name
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_reward_search
+#, python-format
 msgid "Organization"
 msgstr "اداره / وزارت"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__organization_type
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_experience_search
+#, python-format
 msgid "Organization Type"
 msgstr "نوع اداره"
 
@@ -7656,6 +8050,13 @@ msgstr "معلومات دیگر"
 #: model:employee.grade,name:egp_hr.grade_outside_rank
 msgid "Outside Rank"
 msgstr "خارج رتبه"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Overview of employee information and workforce statistics"
+msgstr "نمای عمومی معلومات و آمار کارکنان"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__p2_approval_date
@@ -7911,7 +8312,6 @@ msgstr "آدرس خانه دایمی"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_guarantee__permanent_province_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_relatives__permanent_province_id
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__permanent_province
-#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__province_id
 msgid "Permanent Province"
 msgstr "ولایت"
 
@@ -7953,7 +8353,10 @@ msgid "Person Guarantees"
 msgstr "ضمانت شخص"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model_terms:ir.ui.view,arch_db:egp_hr.hr_employee_view_form
+#, python-format
 msgid "Personal Information"
 msgstr "معلومات شخصی"
 
@@ -8069,6 +8472,13 @@ msgid "Please select an employee category before printing the employee card."
 msgstr "لطفاً قبل از چاپ کارت کارمند، کتگوری کارمند را انتخاب نمایید"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Please select an employee."
+msgstr ""
+
+#. module: egp_hr
 #: model:employee.degree,name:egp_hr.pohand
 msgid "Pohand"
 msgstr "پوهاند"
@@ -8103,6 +8513,12 @@ msgid "Portuguese"
 msgstr "پرتگالی"
 
 #. module: egp_hr
+#: model:ir.model.fields,field_description:egp_hr.field_employee_experience__position_title
+msgid "Position Title"
+msgstr "عنوان وظیفه"
+
+#. module: egp_hr
+#: model:ir.model.fields,field_description:egp_hr.field_employee_grade__position_type
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__position_type
 msgid "Position Type"
 msgstr "نوع وظیفه"
@@ -8178,11 +8594,6 @@ msgstr "چاپ نشان"
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__passport_print_date
 msgid "Print Date"
 msgstr "تاریخ صدور"
-
-#. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit_card_button
-msgid "Print Employee Card"
-msgstr "چاپ کارت هویت"
 
 #. module: egp_hr
 #: model:ir.actions.report,name:egp_hr.hr_employee_position_report
@@ -8347,6 +8758,8 @@ msgstr "نمبر پیشنهادی"
 #: model:ir.model.fields,field_description:egp_hr.field_employee_guarantee__province_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_report_wizard__job_province
 #: model:ir.model.fields,field_description:egp_hr.field_employee_travel__province
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__job_province
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__province_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.hr_employee_view_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_education_template
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_experience_search
@@ -8572,6 +8985,31 @@ msgstr "ترفیع رتبه"
 msgid "Rashidan"
 msgstr "رشیدان"
 
+#. modules: egp_hr, hr
+#: model:ir.model.fields,field_description:egp_hr.field_employee_appraisal__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_criminal_info__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_education__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_exam__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_experience__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_fire__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_guarantee__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_language__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_promotions__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_property__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_publication__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_punishment__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_relatives__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_retirement__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_reward__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_training__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_travel__rating_ids
+#: model:ir.model.fields,field_description:egp_hr.field_employee_work_permit__rating_ids
+#: model:ir.model.fields,field_description:hr.field_hr_department__rating_ids
+#: model:ir.model.fields,field_description:hr.field_hr_employee__rating_ids
+#: model:ir.model.fields,field_description:hr.field_hr_job__rating_ids
+msgid "Ratings"
+msgstr "رتبه‌ها"
+
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_language__reading
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
@@ -8626,6 +9064,20 @@ msgid "Recruitment Type"
 msgstr "نوع تقرر"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Recruitment Year"
+msgstr "سال استخدام"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Refresh employees"
+msgstr ""
+
+#. module: egp_hr
 #: model:employee.district,name:egp_hr.district_kandahar_reg
 msgid "Reg"
 msgstr "ریگ"
@@ -8638,6 +9090,27 @@ msgstr "ریگ"
 #, python-format
 msgid "Register Departure"
 msgstr "ثبت خروج"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Registered employees"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Registered organizational departments"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Registered organizational positions"
+msgstr ""
 
 #. module: hr
 #. odoo-python
@@ -8693,6 +9166,8 @@ msgid "Religious Affairs"
 msgstr "امور دینی"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_education_report_line__remarks
 #: model:ir.model.fields,field_description:egp_hr.field_employee_criminal_info__remarks
 #: model:ir.model.fields,field_description:egp_hr.field_employee_document__document_remarks
@@ -8718,8 +9193,10 @@ msgstr "امور دینی"
 #: model:ir.model.fields,field_description:egp_hr.field_retirement_report_line__remarks
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_education_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_exam_form
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_language_form
 #: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_promotion_form
+#, python-format
 msgid "Remarks"
 msgstr "ملاحظات"
 
@@ -8737,11 +9214,6 @@ msgstr "حذف رتبه فعلی"
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_punishment__punishment_type__removal_of_duty_job
 msgid "Removal of Duty Job"
 msgstr "منفک"
-
-#. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Removed Employee"
-msgstr "معزول شده"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_health__health_report_date
@@ -8829,9 +9301,11 @@ msgid "Retired"
 msgstr "بازنشست شده"
 
 #. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "Retired Employee"
-msgstr "کارکنان تقاعد شده"
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Retired Employees"
+msgstr "کارمندان تقاعد شده"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__retirement_count
@@ -9056,8 +9530,22 @@ msgid "Save"
 msgstr "ذخیره"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Save Experience"
+msgstr ""
+
+#. module: egp_hr
 #: model:employee.organization,name:egp_hr.org_save_children
 msgid "Save the Children"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Saving..."
 msgstr ""
 
 #. module: egp_hr
@@ -9231,6 +9719,69 @@ msgstr "تقدیر نامه درجه دوم"
 msgid "Secondary Education Certificate"
 msgstr "تحصیلات متوسطه"
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Department"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Employee"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Grade"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Job"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Organization"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Status"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Step"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select Type"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "Select an employee"
+msgstr ""
+
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_employee__coach_id
 #: model:ir.model.fields,help:hr.field_hr_employee_base__coach_id
@@ -9247,6 +9798,13 @@ msgstr ""
 #: model:employee.grade,name:egp_hr.grade_senior_captain
 msgid "Senior Captain"
 msgstr "جگتورن"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Separated Employees"
+msgstr "کارمندان منفصل"
 
 #. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_appraisal__appraisal_month__9
@@ -9278,8 +9836,10 @@ msgid "Sergeant Major"
 msgstr "سر پرگمشر قدمدار"
 
 #. module: egp_hr
+#: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__experience_type__service
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__category__service
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__category__service
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
 msgid "Service"
 msgstr "خدماتی"
 
@@ -9289,8 +9849,32 @@ msgid "Service (Official) Passport"
 msgstr "پاسپورت خدمت (رسمی)"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__duration_human_readable
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__service_duration
+#, python-format
 msgid "Service Duration"
+msgstr "مدت خدمت"
+
+#. module: egp_hr
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
+msgid "Service Experience"
+msgstr "وظیفه خدمتی"
+
+#. module: egp_hr
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
+msgid "Service Experience Information"
+msgstr "معلومات وظیفه خدمتی"
+
+#. module: egp_hr
+#: model:ir.model.fields,field_description:egp_hr.field_hr_employee__service_experience_ids
+msgid "Service Experiences"
+msgstr "وظایف خدمتی"
+
+#. module: egp_hr
+#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
+msgid "Service Period"
 msgstr "مدت خدمت"
 
 #. module: hr
@@ -9634,16 +10218,13 @@ msgid "Spouse Complete Name"
 msgstr "نام کامل همسر"
 
 #. module: egp_hr
-#: model:ir.model.fields.selection,name:egp_hr.selection__employee_health__health_status__stable
-msgid "Stable"
-msgstr "وضعیت صحی بهتر"
-
-#. module: egp_hr
 #: model:employee.grade,name:egp_hr.grade_staff_sergeant
 msgid "Staff Sergeant"
 msgstr "سر پرگمشر"
 
 #. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_education_report_line__education_start_date
 #: model:ir.model.fields,field_description:egp_hr.field_employee_education__education_start_date
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__job_start_date
@@ -9655,6 +10236,7 @@ msgstr "سر پرگمشر"
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_education_template
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_filter
+#, python-format
 msgid "Start Date"
 msgstr "تاریخ آغاز"
 
@@ -9675,12 +10257,15 @@ msgid "Statistics and Econometrics"
 msgstr "احصاییه و ایکونو متری"
 
 #. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_document__status
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__status_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_status__name
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 #: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_profile
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+#, python-format
 msgid "Status"
 msgstr "حالت"
 
@@ -9716,6 +10301,8 @@ msgstr ""
 "برنامه ریزی شده: فعالیت های آینده."
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:egp_hr.field_employee_experience__step_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_report_line__step_id
 #: model:ir.model.fields,field_description:egp_hr.field_employee_report_wizard__step_id
@@ -9723,6 +10310,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:egp_hr.field_hr_employee__step_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.print_employee_id
 #: model_terms:ir.ui.view,arch_db:egp_hr.report_employee_template
+#, python-format
 msgid "Step"
 msgstr "قدم"
 
@@ -9804,6 +10392,11 @@ msgstr "نظارت کننده"
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_training__training_result__supreme
 msgid "Supreme"
 msgstr "اعلی"
+
+#. module: egp_hr
+#: model:res.groups,name:egp_hr.group_supreme_court_employee_officers
+msgid "Supreme Court - Employee Officer / Create All Employee Details"
+msgstr ""
 
 #. module: egp_hr
 #: model:employee.district,name:egp_hr.district_parwan_surkh_parsa
@@ -10150,6 +10743,13 @@ msgstr ""
 "این فیلد به منظور تعیین اینکه منابع در کدام منطقه زمانی کار می کنند استفاده "
 "می شود."
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
+#, python-format
+msgid "This section will be implemented separately."
+msgstr ""
+
 #. module: hr
 #. odoo-python
 #: code:addons/hr/models/mail_activity_plan_template.py:0
@@ -10207,15 +10807,36 @@ msgstr "فعالیت های امروز"
 msgid "Today's Date"
 msgstr "تاریخ امروز"
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Total Departments"
+msgstr "مجموع دیپارتمنت ها"
+
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__total_employee
 msgid "Total Employee"
 msgstr "کل کارکنان"
 
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Total Employees"
+msgstr "مجموع کارمندان"
+
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_job__expected_employees
 msgid "Total Forecasted Employees"
 msgstr "کل کارکنان پیش بینی شده"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Total Job Positions"
+msgstr "مجموع بست ها"
 
 #. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_appraisal__total_marks
@@ -10539,12 +11160,22 @@ msgid "Undetermined"
 msgstr "نامعین"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Undetermined Employees"
+msgstr "کارمندان بی سرنوشت"
+
+#. module: egp_hr
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_punishment__violation_type__uniform
 msgid "Uniform"
 msgstr "یونیفورم"
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__organization_type__united_nations
+#, python-format
 msgid "United Nations"
 msgstr "ملل متحد"
 
@@ -10941,11 +11572,14 @@ msgstr "آدرس کاری"
 msgid "Work Contact"
 msgstr "تماس کاری"
 
-#. module: hr
+#. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_email
 #: model:ir.model.fields,field_description:hr.field_hr_employee_base__work_email
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__work_email
 #: model:ir.model.fields,field_description:hr.field_res_users__work_email
+#, python-format
 msgid "Work Email"
 msgstr "پست الکترونیکی کاری"
 
@@ -10981,11 +11615,14 @@ msgstr "مکان کاری"
 msgid "Work Locations"
 msgstr "مکان های کاری"
 
-#. module: hr
+#. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:hr.field_hr_employee__mobile_phone
 #: model:ir.model.fields,field_description:hr.field_hr_employee_base__mobile_phone
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__mobile_phone
 #: model:ir.model.fields,field_description:hr.field_res_users__mobile_phone
+#, python-format
 msgid "Work Mobile"
 msgstr "تلفن همراه کاری"
 
@@ -11034,13 +11671,37 @@ msgstr "فعالیت برنامه‌ریزی شده مجوز کار"
 msgid "Work Permits"
 msgstr "جواز کار"
 
-#. module: hr
+#. modules: egp_hr, hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_management.xml:0
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_phone
 #: model:ir.model.fields,field_description:hr.field_hr_employee_base__work_phone
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__work_phone
 #: model:ir.model.fields,field_description:hr.field_res_users__work_phone
+#, python-format
 msgid "Work Phone"
 msgstr "تلفن محل کار"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Workforce Status"
+msgstr "حالت وظیفه کارمندان"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Workforce distribution by employee category"
+msgstr "معلومات به اساس کتگوری کارمندان"
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "Workforce distribution by employment status"
+msgstr "معلومات کارمندان بر اساس حالت استخدامی"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__resource_calendar_id
@@ -11150,7 +11811,7 @@ msgstr "شما فقط می توانید با کارمندانی که یک کار
 #: code:addons/hr/models/hr_department.py:0
 #, python-format
 msgid "You cannot create recursive departments."
-msgstr "شما نمی توانید دپارتمان‌های بازگشتی (تو در تو) ایجاد کنید."
+msgstr "شما نمی توانید دیپارتمنت‌های بازگشتی (تو در تو) ایجاد کنید."
 
 #. module: hr
 #. odoo-python
@@ -11262,11 +11923,6 @@ msgid "elementary"
 msgstr "ابتدایی"
 
 #. module: egp_hr
-#: model_terms:ir.ui.view,arch_db:egp_hr.view_employee_form_inherit
-msgid "employment_reference_number"
-msgstr ""
-
-#. module: egp_hr
 #: model:ir.model.fields,field_description:egp_hr.field_employee_faculty__name
 msgid "faculty"
 msgstr "پوهنځۍ"
@@ -11339,14 +11995,22 @@ msgid "انفکاک"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__برحال
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__برحال
+#, python-format
 msgid "برحال"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__بی_سرنوشت
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__بی_سرنوشت
+#, python-format
 msgid "بی سرنوشت"
 msgstr ""
 
@@ -11516,8 +12180,12 @@ msgid "لوى پاسوال"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__متقاعد
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__متقاعد
+#, python-format
 msgid "متقاعد"
 msgstr ""
 
@@ -11536,8 +12204,12 @@ msgid "مرکز"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__معزول
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__معزول
+#, python-format
 msgid "معزول"
 msgstr ""
 
@@ -11552,21 +12224,49 @@ msgid "ملاحظات"
 msgstr ""
 
 #. module: egp_hr
+#: model:ir.model.fields.selection,name:egp_hr.selection__employee_grade__position_type__civil
+msgid "ملکي"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#, python-format
+msgid "ملکی"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__منفصل
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__منفصل
+#, python-format
 msgid "منفصل"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__منفک
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__منفک
+#, python-format
 msgid "منفک"
 msgstr ""
 
 #. module: egp_hr
+#: model:ir.model.fields.selection,name:egp_hr.selection__employee_grade__position_type__military
+msgid "نظامي"
+msgstr ""
+
+#. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_experience__court_level__نظامی
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__court_level__نظامی
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__court_level__نظامی
+#, python-format
 msgid "نظامی"
 msgstr ""
 
@@ -11586,8 +12286,12 @@ msgid "وظیفه قبلی"
 msgstr ""
 
 #. module: egp_hr
+#. odoo-javascript
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
+#: code:addons/egp_hr/static/src/xml/employee_dashboard.xml:0
 #: model:ir.model.fields.selection,name:egp_hr.selection__employee_report_wizard__job_status__وفات
 #: model:ir.model.fields.selection,name:egp_hr.selection__hr_employee__job_status__وفات
+#, python-format
 msgid "وفات"
 msgstr ""
 

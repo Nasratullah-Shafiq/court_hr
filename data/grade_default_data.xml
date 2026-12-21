@@ -1,249 +1,377 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+     <record id="grade_first_position" model="employee.grade">
+        <field name="name">First Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_second_position" model="employee.grade">
+        <field name="name">Second Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_third_position" model="employee.grade">
+        <field name="name">Third Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_fourth_position" model="employee.grade">
+        <field name="name">Fourth Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_fifth_position" model="employee.grade">
+        <field name="name">Fifth Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_sixth_position" model="employee.grade">
+        <field name="name">Sixth Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_seventh_position" model="employee.grade">
+        <field name="name">Seventh Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_eighth_position" model="employee.grade">
+        <field name="name">Eighth Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_ninth_position" model="employee.grade">
+        <field name="name">Ninth Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_tenth_position" model="employee.grade">
+        <field name="name">Tenth Position</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_superior_rank" model="employee.grade">
+        <field name="name">Superior Rank</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_1" model="employee.grade">
+        <field name="name">Grade 1</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_2" model="employee.grade">
+        <field name="name">Grade 2</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_3" model="employee.grade">
+        <field name="name">Grade 3</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_4" model="employee.grade">
+        <field name="name">Grade 4</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_5" model="employee.grade">
+        <field name="name">Grade 5</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_6" model="employee.grade">
+        <field name="name">Grade 6</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_7" model="employee.grade">
+        <field name="name">Grade 7</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_8" model="employee.grade">
+        <field name="name">Grade 8</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_9" model="employee.grade">
+        <field name="name">Grade 9</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_10" model="employee.grade">
+        <field name="name">Grade 10</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_outside_rank" model="employee.grade">
+        <field name="name">Outside Rank</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_above_rank" model="employee.grade">
+        <field name="name">Above Rank</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_without_rank" model="employee.grade">
+        <field name="name">Without Rank</field>
+        <field name="position_type">civil</field>
+    </record>
+
+    <!-- Judicial Grades -->
+
+    <record id="grade_judicial_branch_1" model="employee.grade">
+        <field name="name">Judicial Branch 1</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_judicial_branch_2" model="employee.grade">
+        <field name="name">Judicial Branch 2</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_judicial_branch_3" model="employee.grade">
+        <field name="name">Judicial Branch 3</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_judicial_branch_4" model="employee.grade">
+        <field name="name">Judicial Branch 4</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_judicial_partner" model="employee.grade">
+        <field name="name">Judicial Partner</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_judicial_level" model="employee.grade">
+        <field name="name">Judicial Level</field>
+        <field name="position_type">civil</field>
+    </record>
+    <record id="grade_above_degree" model="employee.grade">
+        <field name="name">Above Degree</field>
+        <field name="position_type">civil</field>
+    </record>
+
+
+    <!-- NTA Grades: A1 to A5 -->
+    <record id="grade_nta_a1" model="employee.grade">
+        <field name="name">A1</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_a2" model="employee.grade">
+        <field name="name">A2</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_a3" model="employee.grade">
+        <field name="name">A3</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_a4" model="employee.grade">
+        <field name="name">A4</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_a5" model="employee.grade">
+        <field name="name">A5</field>
+        <field name="position_type">NTA</field>
+    </record>
+
+    <!-- NTA Grades: B1 to F5 -->
+    <record id="grade_nta_b1" model="employee.grade">
+        <field name="name">B1</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_b2" model="employee.grade">
+        <field name="name">B2</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_b3" model="employee.grade">
+        <field name="name">B3</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_b4" model="employee.grade">
+        <field name="name">B4</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_b5" model="employee.grade">
+        <field name="name">B5</field>
+        <field name="position_type">NTA</field>
+    </record>
+
+    <record id="grade_nta_c1" model="employee.grade">
+        <field name="name">C1</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_c2" model="employee.grade">
+        <field name="name">C2</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_c3" model="employee.grade">
+        <field name="name">C3</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_c4" model="employee.grade">
+        <field name="name">C4</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_c5" model="employee.grade">
+        <field name="name">C5</field>
+        <field name="position_type">NTA</field>
+    </record>
+
+    <record id="grade_nta_d1" model="employee.grade">
+        <field name="name">D1</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_d2" model="employee.grade">
+        <field name="name">D2</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_d3" model="employee.grade">
+        <field name="name">D3</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_d4" model="employee.grade">
+        <field name="name">D4</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_d5" model="employee.grade">
+        <field name="name">D5</field>
+        <field name="position_type">NTA</field>
+    </record>
+
+    <record id="grade_nta_e1" model="employee.grade">
+        <field name="name">E1</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_e2" model="employee.grade">
+        <field name="name">E2</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_e3" model="employee.grade">
+        <field name="name">E3</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_e4" model="employee.grade">
+        <field name="name">E4</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_e5" model="employee.grade">
+        <field name="name">E5</field>
+        <field name="position_type">NTA</field>
+    </record>
+
+    <record id="grade_nta_f1" model="employee.grade">
+        <field name="name">F1</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_f2" model="employee.grade">
+        <field name="name">F2</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_f3" model="employee.grade">
+        <field name="name">F3</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_f4" model="employee.grade">
+        <field name="name">F4</field>
+        <field name="position_type">NTA</field>
+    </record>
+    <record id="grade_nta_f5" model="employee.grade">
+        <field name="name">F5</field>
+        <field name="position_type">NTA</field>
+    </record>
 
     <!-- Military / General Ranks -->
-    <!-- Officers -->
+
     <record id="grade_soldier_officer" model="employee.grade">
         <field name="name">Soldier / Officer</field>
+        <field name="position_type">military</field>
     </record>
     <record id="grade_sergeant" model="employee.grade">
         <field name="name">Sergeant</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_assistant_sergeant" model="employee.grade">
         <field name="name">Assistant Sergeant</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_staff_sergeant" model="employee.grade">
         <field name="name">Staff Sergeant</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_assistant_sergeant_major" model="employee.grade">
         <field name="name">Assistant Sergeant Major</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_sergeant_major" model="employee.grade">
         <field name="name">Sergeant Major</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_third_lieutenant" model="employee.grade">
         <field name="name">Third Lieutenant</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_second_lieutenant" model="employee.grade">
         <field name="name">Second Lieutenant</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_first_lieutenant" model="employee.grade">
         <field name="name">First Lieutenant</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_captain" model="employee.grade">
         <field name="name">Captain</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_senior_captain" model="employee.grade">
         <field name="name">Senior Captain</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_major" model="employee.grade">
         <field name="name">Major</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_lieutenant_colonel" model="employee.grade">
         <field name="name">Lieutenant Colonel</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_colonel" model="employee.grade">
         <field name="name">Colonel</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_brigadier_general" model="employee.grade">
         <field name="name">Brigadier General</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_major_general" model="employee.grade">
         <field name="name">Major General</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_lieutenant_general" model="employee.grade">
         <field name="name">Lieutenant General</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_general" model="employee.grade">
         <field name="name">General</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_marshal" model="employee.grade">
         <field name="name">Marshal</field>
-    </record>
-
-    <!-- Non-Commissioned Officers -->
-
-
-    <record id="grade_superior_rank" model="employee.grade">
-        <field name="name">Superior Rank</field>
-    </record>
-
-    <!-- Civil Grades -->
-    <record id="grade_1" model="employee.grade">
-        <field name="name">Grade 1</field>
-    </record>
-
-    <record id="grade_2" model="employee.grade">
-        <field name="name">Grade 2</field>
-    </record>
-
-    <record id="grade_3" model="employee.grade">
-        <field name="name">Grade 3</field>
-    </record>
-
-    <record id="grade_4" model="employee.grade">
-        <field name="name">Grade 4</field>
-    </record>
-
-    <record id="grade_5" model="employee.grade">
-        <field name="name">Grade 5</field>
-    </record>
-
-    <record id="grade_6" model="employee.grade">
-        <field name="name">Grade 6</field>
-    </record>
-
-    <record id="grade_7" model="employee.grade">
-        <field name="name">Grade 7</field>
-    </record>
-
-    <record id="grade_8" model="employee.grade">
-        <field name="name">Grade 8</field>
-    </record>
-
-    <record id="grade_9" model="employee.grade">
-        <field name="name">Grade 9</field>
-    </record>
-
-    <record id="grade_10" model="employee.grade">
-        <field name="name">Grade 10</field>
-    </record>
-
-    <!-- Other Ranks -->
-    <record id="grade_outside_rank" model="employee.grade">
-        <field name="name">Outside Rank</field>
-    </record>
-
-    <record id="grade_above_rank" model="employee.grade">
-        <field name="name">Above Rank</field>
-    </record>
-
-
-    <record id="grade_without_rank" model="employee.grade">
-        <field name="name">Without Rank</field>
-    </record>
-
-
-    <!-- Judicial Grades -->
-    <record id="grade_judicial_branch_1" model="employee.grade">
-        <field name="name">Judicial Branch 1</field>
-    </record>
-
-    <record id="grade_judicial_branch_2" model="employee.grade">
-        <field name="name">Judicial Branch 2</field>
-    </record>
-
-    <record id="grade_judicial_branch_3" model="employee.grade">
-        <field name="name">Judicial Branch 3</field>
-    </record>
-
-    <record id="grade_judicial_branch_4" model="employee.grade">
-        <field name="name">Judicial Branch 4</field>
-    </record>
-
-    <record id="grade_judicial_partner" model="employee.grade">
-        <field name="name">Judicial Partner</field>
-    </record>
-
-    <record id="grade_judicial_level" model="employee.grade">
-        <field name="name">Judicial Level</field>
-    </record>
-
-    <!-- Position Levels -->
-    <record id="grade_above_degree" model="employee.grade">
-        <field name="name">Above Degree</field>
-    </record>
-
-    <record id="grade_first_position" model="employee.grade">
-        <field name="name">First Position</field>
-    </record>
-
-    <record id="grade_second_position" model="employee.grade">
-        <field name="name">Second Position</field>
-    </record>
-
-    <record id="grade_third_position" model="employee.grade">
-        <field name="name">Third Position</field>
-    </record>
-
-    <record id="grade_fourth_position" model="employee.grade">
-        <field name="name">Fourth Position</field>
-    </record>
-
-    <record id="grade_fifth_position" model="employee.grade">
-        <field name="name">Fifth Position</field>
-    </record>
-
-    <record id="grade_sixth_position" model="employee.grade">
-        <field name="name">Sixth Position</field>
-    </record>
-
-    <record id="grade_seventh_position" model="employee.grade">
-        <field name="name">Seventh Position</field>
-    </record>
-
-    <record id="grade_eighth_position" model="employee.grade">
-        <field name="name">Eight Position</field>
-    </record>
-
-    <record id="grade_ninth_position" model="employee.grade">
-        <field name="name">Ninth Position</field>
-    </record>
-
-    <record id="grade_tenth_position" model="employee.grade">
-        <field name="name">Tenth Position</field>
+        <field name="position_type">military</field>
     </record>
     <record id="grade_duham_saran" model="employee.grade">
         <field name="name">دوهم سارن</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_lomray_saran" model="employee.grade">
         <field name="name">لومړی سارن</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_sarman" model="employee.grade">
         <field name="name">سارمن</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_samonyar" model="employee.grade">
         <field name="name">سمونیار</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_samonmal" model="employee.grade">
         <field name="name">سمونمل</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_samonwal" model="employee.grade">
         <field name="name">سمونوال</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_mal_paswal" model="employee.grade">
         <field name="name">مل پاسوال</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_paswal" model="employee.grade">
         <field name="name">پاسوال</field>
+        <field name="position_type">military</field>
     </record>
-
     <record id="grade_loy_paswal" model="employee.grade">
         <field name="name">لوى پاسوال</field>
+        <field name="position_type">military</field>
     </record>
+
+    <!-- Civil Employee Rank / Grades -->
 
 </odoo>

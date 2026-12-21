@@ -12,7 +12,6 @@ class HrEmployeeInherit(models.Model):
     _inherit = 'hr.employee'
     _description = "Human Resource"
 
-    experience_ids = fields.One2many('employee.experience', 'employee_id', string='Experience', tracking=True)
     promotion_ids = fields.One2many('employee.promotions', 'employee_id', string='Fire', tracking=True)
     exam_ids = fields.One2many('employee.exam', 'employee_id', string='Exam', tracking=True)
     fire_ids = fields.One2many('employee.fire', 'employee_id', string='Fire', tracking=True)
@@ -52,6 +51,17 @@ class HrEmployeeInherit(models.Model):
         domain=[('guarantee_type', '=', 'person')], tracking=True
 
     )
+    service_experience_ids = fields.One2many('employee.experience','employee_id',string='Service Experiences',
+        domain=[('experience_type', '=', 'service')]
+    )
+
+    formal_experience_ids = fields.One2many(
+        'employee.experience',
+        'employee_id',
+        string='Formal Experiences',
+        domain=[('experience_type', '=', 'formal')]
+    )
+
     job_id = fields.Many2one('hr.job', string='Job', tracking=True)
     department_id = fields.Many2one('hr.department', string='Department', tracking=True)
     attachments = fields.Many2many('ir.attachment', string="Attachments", tracking=True)
@@ -282,12 +292,11 @@ class HrEmployeeInherit(models.Model):
         [('single', 'Single'), ('married', 'Married'), ('widow', 'Widow')], string="Marital Status",
         tracking=True, groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
-
-
     # ===============================
     # Job Information
     # ===============================
     job_id = fields.Many2one('hr.job')
+
     position_type = fields.Selection(
         related='job_id.position_type', string='Position Type', store=True, readonly=True, tracking=True
     )
@@ -376,11 +385,7 @@ class HrEmployeeInherit(models.Model):
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
     job_province = fields.Many2one(
-        "res.country.state", string='Job Province', ondelete='restrict', tracking=True,
-        groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
-    )
-    job_district = fields.Many2one(
-        'employee.district', string="Job District", tracking=True, ondelete='cascade',
+        "res.country.state", string='Province', ondelete='restrict', tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
 
@@ -396,8 +401,13 @@ class HrEmployeeInherit(models.Model):
     # Employee Permanent address information
 
     province_id = fields.Many2one(
-        "res.country.state", string='Permanent Province', ondelete='restrict',
+        "res.country.state", string='Province', ondelete='restrict',
         domain="[('country_id', '=?', country_id)]", tracking=True,
+        groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
+    )
+    job_district = fields.Many2one(
+        'employee.district', string="District", tracking=True, ondelete='cascade',
+        domain="[('province_id', '=?', province_id)]",
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
 
@@ -453,6 +463,30 @@ class HrEmployeeInherit(models.Model):
         [('paper_id_card', 'Paper ID card'), ('electronic_id_card', 'Electronic ID Card')],
         string='ID Card', tracking=True, groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
+
+    service_duration = fields.Char(
+        string='Service Duration',
+        compute='_compute_service_duration',
+        tracking=True
+    )
+
+    @api.depends('recruitment_date')
+    def _compute_service_duration(self):
+        today = fields.Date.today()
+
+        for record in self:
+            if record.recruitment_date:
+                delta = today - record.recruitment_date
+                years = delta.days // 365
+                remaining_days = delta.days % 365
+                months = remaining_days // 30
+                days = remaining_days % 30
+
+                record.service_duration = _(
+                    '%s years, %s months, %s days'
+                ) % (years, months, days)
+            else:
+                record.service_duration = '0 years, 0 months, 0 days'
 
     qr_code = fields.Binary(
         string="QR Code",
