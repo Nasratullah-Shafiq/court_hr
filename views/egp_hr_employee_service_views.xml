@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="view_employee_service_tree" model="ir.ui.view">
+        <field name="name">employee.service.tree</field>
+        <field name="model">employee.service</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Services">
+                <field name="employee_id"/>
+                <field name="father_name"/>
+                <field name="directorate"/>
+                <field name="job_title"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_employee_service_form" model="ir.ui.view">
+        <field name="name">employee.service.form</field>
+        <field name="model">employee.service</field>
+        <field name="arch" type="xml">
+            <form string="Employee Service">
+                <sheet>
+
+                    <!-- Employee Information -->
+                    <group string="Employee Information">
+                        <group>
+                            <field name="employee_id" required="1"/>
+                            <field name="father_name"/>
+                            <field name="grand_father_name"/>
+                        </group>
+
+                        <group>
+                            <field name="job_id"/>
+                            <field name="department_id"/>
+                            <field name="job_status"/>
+                        </group>
+                    </group>
+
+                    <!-- Service Information -->
+                    <group string="Service Information">
+                        <group>
+                            <field name="country_id" invisible="1"/>
+
+                            <field name="letter_number"/>
+                            <field name="letter_date"/>
+                            <field name="province_id"/>
+                            <field name="district_id"/>
+                            <field name="directorate"/>
+                            <field name="notes"
+                               placeholder="Enter remarks..."/>
+
+                        </group>
+
+                        <group>
+                            <field name="job_title"/>
+                            <field name="position_title"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="duration_days" readonly="1"/>
+                            <field name="attachment_ids"
+                               widget="many2many_binary"/>
+                        </group>
+                    </group>
+
+                </sheet>
+
+                <!-- Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"
+                           widget="mail_followers"/>
+                    <field name="activity_ids"
+                           widget="mail_activity"/>
+                    <field name="message_ids"
+                           widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- PIVOT VIEW -->
+    <record id="view_employee_service_pivot" model="ir.ui.view">
+        <field name="name">employee.service.pivot</field>
+        <field name="model">employee.service</field>
+        <field name="arch" type="xml">
+            <pivot string="Employee Service Analysis">
+                <field name="employee_id" type="row"/>
+                <field name="province_id" type="row"/>
+                <field name="directorate" type="row"/>
+                <field name="letter_date" type="col"
+                       interval="year"/>
+                <field name="duration_days" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- GRAPH VIEW -->
+    <record id="view_employee_service_graph" model="ir.ui.view">
+        <field name="name">employee.service.graph</field>
+        <field name="model">employee.service</field>
+        <field name="arch" type="xml">
+            <graph string="Employee Service Graph" type="bar">
+                <field name="province_id" type="row"/>
+                <field name="letter_date" type="col"
+                       interval="year"/>
+                <field name="duration_days" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_employee_service_search" model="ir.ui.view">
+        <field name="name">employee.service.search</field>
+        <field name="model">employee.service</field>
+        <field name="arch" type="xml">
+            <search string="Search Employee Services">
+
+                <!-- Search Fields -->
+                <field name="employee_id"/>
+                <field name="father_name"/>
+                <field name="grand_father_name"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <field name="letter_number"/>
+                <field name="province_id"/>
+                <field name="district_id"/>
+                <field name="directorate"/>
+                <field name="job_title"/>
+                <field name="position_title"/>
+
+                <!-- Search Panel -->
+                <searchpanel>
+                    <field name="province_id"
+                           string="Province"
+                           enable_counters="1"/>
+
+                    <field name="district_id"
+                           string="District"
+                           enable_counters="1"/>
+                </searchpanel>
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+
+                    <filter name="group_employee"
+                            string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+
+                    <filter name="group_province"
+                            string="Province"
+                            context="{'group_by': 'province_id'}"/>
+
+                    <filter name="group_directorate"
+                            string="Directorate"
+                            context="{'group_by': 'directorate'}"/>
+
+                    <filter name="group_letter_year"
+                            string="Letter Year"
+                            context="{'group_by': 'letter_date:year'}"/>
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION WINDOW -->
+    <record id="action_employee_service" model="ir.actions.act_window">
+        <field name="name">Employee Services</field>
+        <field name="res_model">employee.service</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="search_view_id"
+               ref="view_employee_service_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first employee service record
+            </p>
+            <p>
+                Manage employee service records, appointment letters,
+                provinces, districts, job positions, and service periods.
+            </p>
+        </field>
+    </record>
+
+    <!-- MENU ITEM -->
+    <menuitem
+        id="menu_employee_service"
+        name="Employee Service Records"
+        parent="menu_employee_resume_sub"
+        action="action_employee_service"
+        sequence="20"/>
+
+</odoo>
