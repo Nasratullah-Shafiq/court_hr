@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =====================================================
+         EMPLOYEE HIERARCHY PAPER FORMAT
+    ====================================================== -->
+
+    <record id="paperformat_employee_hierarchy"
+            model="report.paperformat">
+
+        <field name="name">Employee Hierarchy A3 Landscape</field>
+        <field name="format">A3</field>
+        <field name="orientation">Landscape</field>
+
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">8</field>
+        <field name="dpi">90</field>
+
+    </record>
+
+
+    <!-- =====================================================
+         EMPLOYEE HIERARCHY PDF REPORT
+    ====================================================== -->
+
+    <record id="action_report_employee_hierarchy"
+            model="ir.actions.report">
+
+        <field name="name">Employee Hierarchy</field>
+
+        <field name="model">hr.employee</field>
+
+        <field name="report_type">qweb-pdf</field>
+
+        <field name="report_name">
+            egp_hr_org_structure.report_employee_hierarchy
+        </field>
+
+        <field name="report_file">
+            egp_hr_org_structure.report_employee_hierarchy
+        </field>
+
+        <field name="paperformat_id"
+               ref="paperformat_employee_hierarchy"/>
+
+        <field name="binding_model_id"
+               ref="hr.model_hr_employee"/>
+
+        <field name="binding_type">report</field>
+
+        <field name="binding_view_types">list,form</field>
+
+        <field name="print_report_name">'Employee_Hierarchy'</field>
+
+    </record>
+
+</odoo>
