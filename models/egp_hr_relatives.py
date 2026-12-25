@@ -34,7 +34,6 @@ class EmployeeRelative(models.Model):
         readonly=True
     )
 
-
     # =========================
     # Personal Information
     # =========================
