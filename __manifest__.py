@@ -15,14 +15,14 @@
 
         # default Data Files.
         'data/egp_hr_employee_default_user_data.xml',
-        'data/res_country_state_data.xml',
+        # 'data/res_country_state_data.xml',
         'data/training_type_data.xml',
         'data/language_default_data.xml',
         'data/university_default_data.xml',
         'data/faculty_default_data.xml',
         'data/degree_default_data.xml',
         'data/major_default_data.xml',
-        'data/district_default_data.xml',
+        # 'data/district_default_data.xml',
         'data/step_default_data.xml',
         'data/organization_default_data.xml',
         'data/relationship_default_data.xml',
@@ -35,6 +35,8 @@
         'report/egp_hr_report_paper_format.xml',
         'report/egp_hr_employee_report.xml',
         'report/egp_hr_exclusive_report.xml',
+        # 'report/employee_hierarchy_report.xml',
+        # 'report/employee_hierarchy_templates.xml',
 
         # xml view files
         'views/egp_hr_employee.xml',
