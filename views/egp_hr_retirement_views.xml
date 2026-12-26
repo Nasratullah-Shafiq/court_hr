@@ -136,6 +136,6 @@
             name="Employee Retirements"
             parent="menu_employee_resume_sub"
             action="action_employee_retirement"
+            groups="egp_hr.group_employee_officers"
             sequence="10"/>
-
 </odoo>
