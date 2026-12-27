@@ -412,43 +412,47 @@ class HrEmployeeInherit(models.Model):
     )
 
     permanent_province = fields.Many2one(
-        "res.country.state", string='Permanent Province', ondelete='restrict',
+        "res.country.state", string='Province', ondelete='restrict',
         domain="[('country_id', '=?', country_id)]", tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
 
     permanent_district = fields.Many2one(
-        "employee.district", string='Permanent District', ondelete='restrict', tracking=True,
+        "employee.district", string='District', ondelete='restrict', tracking=True,
         domain="[('permanent_province', '=?', province_id)]",
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
-    permanent_village = fields.Char(
-        string='Permanent Village', tracking=True,
+    permanent_village = fields.Many2one('employee.village',
+        string='Village', tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
     permanent_street = fields.Char(
-        string='Permanent Street', tracking=True,
+        string='Street', tracking=True,
+        groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
+    )
+    permanent_home_number = fields.Integer(
+        string='Home Number', tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
     # Employee Temporary Address
 
-    temporary_province = fields.Many2one(
-        "res.country.state", string='Temporary Province', ondelete='restrict',
+    current_province = fields.Many2one(
+        "res.country.state", string='Province', ondelete='restrict',
         domain="[('country_id', '=?', country_id)]", tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
-    temporary_district = fields.Many2one(
-        'employee.district', string="Temporary District", tracking=True, ondelete='cascade',
+    current_district = fields.Many2one(
+        'employee.district', string="District", tracking=True, ondelete='cascade',
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
 
-    temporary_village = fields.Char(
-        string='Temporary Village', tracking=True,
+    current_village = fields.Many2one('employee.village',
+        string='Village', tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
 
     private_streets = fields.Char(
-        string='Private Street', tracking=True,
+        string='Street', tracking=True,
         groups="egp_hr.group_employee_officers,egp_hr.group_employee_expert"
     )
     home_number = fields.Integer(
@@ -682,12 +686,12 @@ class HrEmployeeInherit(models.Model):
         else:
             return {'domain': {'permanent_district': []}}
 
-    @api.onchange('temporary_province')
-    def _onchange_temporary_province(self):
-        if self.temporary_province:
-            return {'domain': {'temporary_district': [('province_id', '=', self.temporary_province.id)]}}
+    @api.onchange('current_province')
+    def _onchange_current_province(self):
+        if self.current_province:
+            return {'domain': {'current_district': [('province_id', '=', self.current_province.id)]}}
         else:
-            return {'domain': {'temporary_district': []}}
+            return {'domain': {'current_district': []}}
 
     def cron_retirement_toast(self):
         today = date.today()
