@@ -1,595 +1,4 @@
-<!--<templates xml:space="preserve">-->
-
-<!--    <t t-name="employee_dashboard.Main">-->
-
-<!--        <div class="o_employee_dashboard container-fluid p-4">-->
-
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-<!--            &lt;!&ndash; HEADER &ndash;&gt;-->
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-
-<!--            <div class="mb-4 p-3 bg-white rounded shadow-sm">-->
-
-<!--                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">-->
-
-<!--                    <div>-->
-
-<!--                        <h2 class="mb-1 fw-bold">-->
-<!--                            Employee Management Dashboard-->
-<!--                        </h2>-->
-
-<!--                        <div class="text-muted small">-->
-<!--                            Overview of employee information and workforce statistics-->
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-
-<!--                    <div class="d-flex align-items-center gap-2">-->
-
-<!--                        <span class="text-muted">-->
-<!--                            Recruitment Year:-->
-<!--                        </span>-->
-
-<!--                        <select-->
-<!--                            class="form-select form-select-sm w-auto"-->
-<!--                            t-on-change="onYearChange">-->
-
-<!--                            <option value="all">-->
-<!--                                All Years-->
-<!--                            </option>-->
-
-<!--                            <option value="2024">-->
-<!--                                2024-->
-<!--                            </option>-->
-
-<!--                            <option value="2025">-->
-<!--                                2025-->
-<!--                            </option>-->
-
-<!--                            <option value="2026">-->
-<!--                                2026-->
-<!--                            </option>-->
-
-<!--                        </select>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--            </div>-->
-
-
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-<!--            &lt;!&ndash; KPI CARDS &ndash;&gt;-->
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-
-<!--            <div class="row g-4 mb-4">-->
-
-
-<!--                &lt;!&ndash; TOTAL EMPLOYEES &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div-->
-<!--                        class="card kpi-card border-0 shadow-sm p-4 h-100"-->
-<!--                        t-on-click="openAllEmployees"-->
-<!--                        style="cursor:pointer;">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Total Employees-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-primary">-->
-<!--                                    <t t-esc="state.total_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    Registered employees-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-primary-subtle text-primary d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-users fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; ACTIVE &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div-->
-<!--                        class="card kpi-card border-0 shadow-sm p-4 h-100"-->
-<!--                        t-on-click="openActiveEmployees"-->
-<!--                        style="cursor:pointer;">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Active Employees-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-success">-->
-<!--                                    <t t-esc="state.active_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    Currently active-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-success-subtle text-success d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-user-check fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; INACTIVE &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div class="card kpi-card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Inactive Employees-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-secondary">-->
-<!--                                    <t t-esc="state.inactive_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    Archived employees-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-secondary-subtle text-secondary d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-user-times fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; CURRENT &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div-->
-<!--                        class="card kpi-card border-0 shadow-sm p-4 h-100"-->
-<!--                        t-on-click="openCurrentEmployees"-->
-<!--                        style="cursor:pointer;">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Current Employees-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-info">-->
-<!--                                    <t t-esc="state.current_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    برحال-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-info-subtle text-info d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-id-badge fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--            </div>-->
-
-
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-<!--            &lt;!&ndash; SECOND KPI ROW &ndash;&gt;-->
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-
-<!--            <div class="row g-4 mb-4">-->
-
-
-<!--                &lt;!&ndash; EDUCATION &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div class="card kpi-card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Education Records-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-primary">-->
-<!--                                    <t t-esc="state.education_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    Employee education-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-primary-subtle text-primary d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-graduation-cap fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; EXPERIENCE &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div class="card kpi-card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Experience Records-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-info">-->
-<!--                                    <t t-esc="state.experience_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    Professional experience-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-info-subtle text-info d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-briefcase fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; TRAINING &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div class="card kpi-card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Training Records-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-warning">-->
-<!--                                    <t t-esc="state.training_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    Employee training-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-warning-subtle text-warning d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-book fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; RETIREMENT &ndash;&gt;-->
-
-<!--                <div class="col-xl-3 col-md-6">-->
-
-<!--                    <div-->
-<!--                        class="card kpi-card border-0 shadow-sm p-4 h-100"-->
-<!--                        t-on-click="openRetiredEmployees"-->
-<!--                        style="cursor:pointer;">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center">-->
-
-<!--                            <div>-->
-
-<!--                                <div class="kpi-label">-->
-<!--                                    Retired Employees-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-value text-secondary">-->
-<!--                                    <t t-esc="state.retired_count"/>-->
-<!--                                </div>-->
-
-<!--                                <div class="kpi-subtext">-->
-<!--                                    متقاعد-->
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-<!--                            <div class="kpi-icon bg-secondary-subtle text-secondary d-flex align-items-center justify-content-center">-->
-
-<!--                                <i class="fa fa-user-circle fa-lg"></i>-->
-
-<!--                            </div>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--            </div>-->
-
-
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-<!--            &lt;!&ndash; CHART ROW 1 &ndash;&gt;-->
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-
-<!--            <div class="row g-4 mb-4">-->
-
-
-<!--                &lt;!&ndash; GENDER &ndash;&gt;-->
-
-<!--                <div class="col-lg-4">-->
-
-<!--                    <div class="card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <h5 class="mb-3 fw-semibold">-->
-<!--                            Employee Gender-->
-<!--                        </h5>-->
-
-<!--                        <div style="height:320px;">-->
-
-<!--                            <canvas-->
-<!--                                id="employeeGenderChart">-->
-<!--                            </canvas>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; JOB STATUS &ndash;&gt;-->
-
-<!--                <div class="col-lg-8">-->
-
-<!--                    <div class="card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <div class="d-flex justify-content-between align-items-center mb-3">-->
-
-<!--                            <h5 class="fw-semibold mb-0">-->
-<!--                                Employee Job Status-->
-<!--                            </h5>-->
-
-<!--                            <i class="fa fa-bar-chart text-muted"></i>-->
-
-<!--                        </div>-->
-
-<!--                        <div style="height:320px;">-->
-
-<!--                            <canvas-->
-<!--                                id="employeeStatusChart">-->
-<!--                            </canvas>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--            </div>-->
-
-
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-<!--            &lt;!&ndash; CHART ROW 2 &ndash;&gt;-->
-<!--            &lt;!&ndash; ================================================= &ndash;&gt;-->
-
-<!--            <div class="row g-4">-->
-
-
-<!--                &lt;!&ndash; CATEGORY &ndash;&gt;-->
-
-<!--                <div class="col-lg-6">-->
-
-<!--                    <div class="card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <h5 class="mb-3 fw-semibold">-->
-<!--                            Employee Categories-->
-<!--                        </h5>-->
-
-<!--                        <div style="height:320px;">-->
-
-<!--                            <canvas-->
-<!--                                id="employeeCategoryChart">-->
-<!--                            </canvas>-->
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-
-<!--                &lt;!&ndash; JOB STATUS SUMMARY &ndash;&gt;-->
-
-<!--                <div class="col-lg-6">-->
-
-<!--                    <div class="card border-0 shadow-sm p-4 h-100">-->
-
-<!--                        <h5 class="mb-4 fw-semibold">-->
-<!--                            Workforce Status Summary-->
-<!--                        </h5>-->
-
-
-<!--                        <div class="row g-3">-->
-
-
-<!--                            <div class="col-6">-->
-
-<!--                                <div class="p-3 rounded bg-success-subtle">-->
-
-<!--                                    <div class="text-muted small">-->
-<!--                                        Current-->
-<!--                                    </div>-->
-
-<!--                                    <div class="fs-3 fw-bold text-success">-->
-<!--                                        <t t-esc="state.current_count"/>-->
-<!--                                    </div>-->
-
-<!--                                    <div class="small text-muted">-->
-<!--                                        برحال-->
-<!--                                    </div>-->
-
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-
-<!--                            <div class="col-6">-->
-
-<!--                                <div class="p-3 rounded bg-warning-subtle">-->
-
-<!--                                    <div class="text-muted small">-->
-<!--                                        Retired-->
-<!--                                    </div>-->
-
-<!--                                    <div class="fs-3 fw-bold text-warning">-->
-<!--                                        <t t-esc="state.retired_count"/>-->
-<!--                                    </div>-->
-
-<!--                                    <div class="small text-muted">-->
-<!--                                        متقاعد-->
-<!--                                    </div>-->
-
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-
-<!--                            <div class="col-6">-->
-
-<!--                                <div class="p-3 rounded bg-danger-subtle">-->
-
-<!--                                    <div class="text-muted small">-->
-<!--                                        Dismissed-->
-<!--                                    </div>-->
-
-<!--                                    <div class="fs-3 fw-bold text-danger">-->
-<!--                                        <t t-esc="state.dismissed_count"/>-->
-<!--                                    </div>-->
-
-<!--                                    <div class="small text-muted">-->
-<!--                                        معزول-->
-<!--                                    </div>-->
-
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-
-<!--                            <div class="col-6">-->
-
-<!--                                <div class="p-3 rounded bg-secondary-subtle">-->
-
-<!--                                    <div class="text-muted small">-->
-<!--                                        Deceased-->
-<!--                                    </div>-->
-
-<!--                                    <div class="fs-3 fw-bold text-secondary">-->
-<!--                                        <t t-esc="state.deceased_count"/>-->
-<!--                                    </div>-->
-
-<!--                                    <div class="small text-muted">-->
-<!--                                        وفات-->
-<!--                                    </div>-->
-
-<!--                                </div>-->
-
-<!--                            </div>-->
-
-
-<!--                        </div>-->
-
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--            </div>-->
-
-<!--        </div>-->
-
-<!--    </t>-->
-
-<!--</templates>-->
-
-
+<?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
     <t t-name="employee_dashboard.Main">
@@ -611,7 +20,6 @@
                         </div>
 
                         <div>
-
                             <h2 class="dashboard-title">
                                 Employee Management Dashboard
                             </h2>
@@ -619,11 +27,9 @@
                             <div class="dashboard-subtitle">
                                 Overview of employee information and workforce statistics
                             </div>
-
                         </div>
 
                     </div>
-
 
                     <div class="dashboard-filter">
 
@@ -636,19 +42,23 @@
                             class="form-select dashboard-year-select"
                             t-on-change="onYearChange">
 
-                            <option value="all">
+                            <option value="all"
+                                    t-att-selected="state.selected_year === 'all'">
                                 All Years
                             </option>
 
-                            <option value="2024">
+                            <option value="2024"
+                                    t-att-selected="state.selected_year === '2024'">
                                 2024
                             </option>
 
-                            <option value="2025">
+                            <option value="2025"
+                                    t-att-selected="state.selected_year === '2025'">
                                 2025
                             </option>
 
-                            <option value="2026">
+                            <option value="2026"
+                                    t-att-selected="state.selected_year === '2026'">
                                 2026
                             </option>
 
@@ -686,17 +96,15 @@
 
             <t t-else="">
 
-
                 <!-- ================================================= -->
-                <!-- KPI ROW 1 -->
+                <!-- KPI ROW 1 - GENERAL STATISTICS -->
                 <!-- ================================================= -->
 
-                <div class="row g-3 mb-3">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mb-3">
 
+                    <!-- TOTAL EMPLOYEES -->
 
-                    <!-- TOTAL -->
-
-                    <div class="col-xl-3 col-md-6">
+                    <div class="col">
 
                         <div
                             class="kpi-card is-clickable"
@@ -715,7 +123,7 @@
                                     </div>
 
                                     <div class="kpi-subtext">
-                                        Registered employees
+                                        Employees
                                     </div>
 
                                 </div>
@@ -731,46 +139,9 @@
                     </div>
 
 
-                    <!-- ACTIVE -->
+                    <!-- TOTAL DEPARTMENTS -->
 
-                    <div class="col-xl-3 col-md-6">
-
-                        <div
-                            class="kpi-card is-clickable"
-                            t-on-click="openActiveEmployees">
-
-                            <div class="d-flex justify-content-between align-items-center h-100">
-
-                                <div class="kpi-content">
-
-                                    <div class="kpi-label">
-                                        Active Employees
-                                    </div>
-
-                                    <div class="kpi-value text-success">
-                                        <t t-esc="state.active_count"/>
-                                    </div>
-
-                                    <div class="kpi-subtext">
-                                        Currently active
-                                    </div>
-
-                                </div>
-
-                                <div class="kpi-icon bg-success-subtle text-success">
-                                    <i class="fa fa-user-check"/>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- INACTIVE -->
-
-                    <div class="col-xl-3 col-md-6">
+                    <div class="col">
 
                         <div class="kpi-card">
 
@@ -779,21 +150,21 @@
                                 <div class="kpi-content">
 
                                     <div class="kpi-label">
-                                        Inactive Employees
+                                        Total Departments
                                     </div>
 
-                                    <div class="kpi-value text-secondary">
-                                        <t t-esc="state.inactive_count"/>
+                                    <div class="kpi-value text-primary">
+                                        <t t-esc="state.department_count"/>
                                     </div>
 
                                     <div class="kpi-subtext">
-                                        Archived employees
+                                        Department
                                     </div>
 
                                 </div>
 
-                                <div class="kpi-icon bg-secondary-subtle text-secondary">
-                                    <i class="fa fa-user-times"/>
+                                <div class="kpi-icon bg-primary-subtle text-primary">
+                                    <i class="fa fa-building"/>
                                 </div>
 
                             </div>
@@ -802,6 +173,91 @@
 
                     </div>
 
+
+                    <!-- TOTAL JOB POSITIONS -->
+
+                    <div class="col">
+
+                        <div class="kpi-card">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Total Job Positions
+                                    </div>
+
+                                    <div class="kpi-value text-info">
+                                        <t t-esc="state.job_position_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        Job Position
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-info-subtle text-info">
+                                    <i class="fa fa-briefcase"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CIVILIAN EMPLOYEES -->
+
+                    <div class="col">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openCivilianEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Civilian Employees
+                                    </div>
+
+                                    <div class="kpi-value text-success">
+                                        <t t-esc="state.civilian_employee_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        ملکی
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-success-subtle text-success">
+                                    <i class="fa fa-user-tie"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MILITARY EMPLOYEES -->
+
+
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- KPI ROW 2 - EMPLOYEE JOB STATUS -->
+                <!-- ================================================= -->
+
+                <div class="row g-3 mb-3">
 
                     <!-- CURRENT -->
 
@@ -819,7 +275,7 @@
                                         Current Employees
                                     </div>
 
-                                    <div class="kpi-value text-info">
+                                    <div class="kpi-value text-success">
                                         <t t-esc="state.current_count"/>
                                     </div>
 
@@ -829,122 +285,8 @@
 
                                 </div>
 
-                                <div class="kpi-icon bg-info-subtle text-info">
-                                    <i class="fa fa-id-badge"/>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- ================================================= -->
-                <!-- KPI ROW 2 -->
-                <!-- ================================================= -->
-
-                <div class="row g-3 mb-4">
-
-
-                    <!-- EDUCATION -->
-
-                    <div class="col-xl-3 col-md-6">
-
-                        <div class="kpi-card">
-
-                            <div class="d-flex justify-content-between align-items-center h-100">
-
-                                <div class="kpi-content">
-
-                                    <div class="kpi-label">
-                                        Education Records
-                                    </div>
-
-                                    <div class="kpi-value text-primary">
-                                        <t t-esc="state.education_count"/>
-                                    </div>
-
-                                    <div class="kpi-subtext">
-                                        Employee education
-                                    </div>
-
-                                </div>
-
-                                <div class="kpi-icon bg-primary-subtle text-primary">
-                                    <i class="fa fa-graduation-cap"/>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- EXPERIENCE -->
-
-                    <div class="col-xl-3 col-md-6">
-
-                        <div class="kpi-card">
-
-                            <div class="d-flex justify-content-between align-items-center h-100">
-
-                                <div class="kpi-content">
-
-                                    <div class="kpi-label">
-                                        Experience Records
-                                    </div>
-
-                                    <div class="kpi-value text-info">
-                                        <t t-esc="state.experience_count"/>
-                                    </div>
-
-                                    <div class="kpi-subtext">
-                                        Professional experience
-                                    </div>
-
-                                </div>
-
-                                <div class="kpi-icon bg-info-subtle text-info">
-                                    <i class="fa fa-briefcase"/>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- TRAINING -->
-
-                    <div class="col-xl-3 col-md-6">
-
-                        <div class="kpi-card">
-
-                            <div class="d-flex justify-content-between align-items-center h-100">
-
-                                <div class="kpi-content">
-
-                                    <div class="kpi-label">
-                                        Training Records
-                                    </div>
-
-                                    <div class="kpi-value text-warning">
-                                        <t t-esc="state.training_count"/>
-                                    </div>
-
-                                    <div class="kpi-subtext">
-                                        Employee training
-                                    </div>
-
-                                </div>
-
-                                <div class="kpi-icon bg-warning-subtle text-warning">
-                                    <i class="fa fa-book"/>
+                                <div class="kpi-icon bg-success-subtle text-success">
+                                    <i class="fa fa-user-check"/>
                                 </div>
 
                             </div>
@@ -990,6 +332,232 @@
 
                     </div>
 
+
+                    <!-- DECEASED -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openDeceasedEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Deceased Employees
+                                    </div>
+
+                                    <div class="kpi-value text-dark">
+                                        <t t-esc="state.deceased_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        وفات
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-secondary-subtle text-secondary">
+                                    <i class="fa fa-user-times"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DETACHED -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openDetachedEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Detached Employees
+                                    </div>
+
+                                    <div class="kpi-value text-warning">
+                                        <t t-esc="state.detached_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        منفک
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-warning-subtle text-warning">
+                                    <i class="fa fa-user-minus"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- KPI ROW 3 - REMAINING JOB STATUSES -->
+                <!-- ================================================= -->
+
+                <div class="row g-3 mb-4">
+
+                    <!-- DISMISSED -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openDismissedEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Dismissed Employees
+                                    </div>
+
+                                    <div class="kpi-value text-danger">
+                                        <t t-esc="state.dismissed_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        معزول
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-danger-subtle text-danger">
+                                    <i class="fa fa-user-times"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UNDETERMINED -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openUndeterminedEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Undetermined Employees
+                                    </div>
+
+                                    <div class="kpi-value text-primary">
+                                        <t t-esc="state.undetermined_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        بی سرنوشت
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-primary-subtle text-primary">
+                                    <i class="fa fa-question-circle"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SEPARATED -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openSeparatedEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Separated Employees
+                                    </div>
+
+                                    <div class="kpi-value text-info">
+                                        <t t-esc="state.separated_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        منفصل
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-info-subtle text-info">
+                                    <i class="fa fa-user-times"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col">
+
+                        <div
+                            class="kpi-card is-clickable"
+                            t-on-click="openMilitaryEmployees">
+
+                            <div class="d-flex justify-content-between align-items-center h-100">
+
+                                <div class="kpi-content">
+
+                                    <div class="kpi-label">
+                                        Military Employees
+                                    </div>
+
+                                    <div class="kpi-value text-warning">
+                                        <t t-esc="state.military_employee_count"/>
+                                    </div>
+
+                                    <div class="kpi-subtext">
+                                        نظامی
+                                    </div>
+
+                                </div>
+
+                                <div class="kpi-icon bg-warning-subtle text-warning">
+                                    <i class="fa fa-shield"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
 
@@ -999,8 +567,7 @@
 
                 <div class="row g-3 mb-3">
 
-
-                    <!-- GENDER -->
+                    <!-- GENDER CHART -->
 
                     <div class="col-xl-4">
 
@@ -1027,9 +594,7 @@
                             </div>
 
                             <div class="chart-container chart-small">
-
                                 <canvas id="employeeGenderChart"/>
-
                             </div>
 
                         </div>
@@ -1037,7 +602,7 @@
                     </div>
 
 
-                    <!-- JOB STATUS -->
+                    <!-- JOB STATUS CHART -->
 
                     <div class="col-xl-8">
 
@@ -1064,9 +629,7 @@
                             </div>
 
                             <div class="chart-container">
-
                                 <canvas id="employeeStatusChart"/>
-
                             </div>
 
                         </div>
@@ -1082,8 +645,7 @@
 
                 <div class="row g-3">
 
-
-                    <!-- CATEGORY -->
+                    <!-- CATEGORY CHART -->
 
                     <div class="col-xl-7">
 
@@ -1110,9 +672,7 @@
                             </div>
 
                             <div class="chart-container">
-
                                 <canvas id="employeeCategoryChart"/>
-
                             </div>
 
                         </div>
@@ -1149,26 +709,17 @@
 
                             <div class="status-grid">
 
-
                                 <!-- CURRENT -->
 
                                 <div class="status-item">
 
                                     <div class="status-item-label">
-
-                                        <span
-                                            class="status-dot bg-success"/>
-
-                                        Current
-
+                                        <span class="status-dot bg-success"/>
+                                        برحال
                                     </div>
 
                                     <div class="status-item-value text-success">
                                         <t t-esc="state.current_count"/>
-                                    </div>
-
-                                    <div class="status-item-subtext">
-                                        برحال
                                     </div>
 
                                 </div>
@@ -1179,44 +730,12 @@
                                 <div class="status-item">
 
                                     <div class="status-item-label">
-
-                                        <span
-                                            class="status-dot bg-warning"/>
-
-                                        Retired
-
+                                        <span class="status-dot bg-warning"/>
+                                        متقاعد
                                     </div>
 
                                     <div class="status-item-value text-warning">
                                         <t t-esc="state.retired_count"/>
-                                    </div>
-
-                                    <div class="status-item-subtext">
-                                        متقاعد
-                                    </div>
-
-                                </div>
-
-
-                                <!-- DISMISSED -->
-
-                                <div class="status-item">
-
-                                    <div class="status-item-label">
-
-                                        <span
-                                            class="status-dot bg-danger"/>
-
-                                        Dismissed
-
-                                    </div>
-
-                                    <div class="status-item-value text-danger">
-                                        <t t-esc="state.dismissed_count"/>
-                                    </div>
-
-                                    <div class="status-item-subtext">
-                                        معزول
                                     </div>
 
                                 </div>
@@ -1227,20 +746,76 @@
                                 <div class="status-item">
 
                                     <div class="status-item-label">
-
-                                        <span
-                                            class="status-dot bg-secondary"/>
-
-                                        Deceased
-
+                                        <span class="status-dot bg-secondary"/>
+                                        وفات
                                     </div>
 
                                     <div class="status-item-value text-secondary">
                                         <t t-esc="state.deceased_count"/>
                                     </div>
 
-                                    <div class="status-item-subtext">
-                                        وفات
+                                </div>
+
+
+                                <!-- DETACHED -->
+
+                                <div class="status-item">
+
+                                    <div class="status-item-label">
+                                        <span class="status-dot bg-warning"/>
+                                        منفک
+                                    </div>
+
+                                    <div class="status-item-value text-warning">
+                                        <t t-esc="state.detached_count"/>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- DISMISSED -->
+
+                                <div class="status-item">
+
+                                    <div class="status-item-label">
+                                        <span class="status-dot bg-danger"/>
+                                        معزول
+                                    </div>
+
+                                    <div class="status-item-value text-danger">
+                                        <t t-esc="state.dismissed_count"/>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- UNDETERMINED -->
+
+                                <div class="status-item">
+
+                                    <div class="status-item-label">
+                                        <span class="status-dot bg-primary"/>
+                                        بی سرنوشت
+                                    </div>
+
+                                    <div class="status-item-value text-primary">
+                                        <t t-esc="state.undetermined_count"/>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- SEPARATED -->
+
+                                <div class="status-item">
+
+                                    <div class="status-item-label">
+                                        <span class="status-dot bg-info"/>
+                                        منفصل
+                                    </div>
+
+                                    <div class="status-item-value text-info">
+                                        <t t-esc="state.separated_count"/>
                                     </div>
 
                                 </div>
@@ -1260,3 +835,4 @@
     </t>
 
 </templates>
+

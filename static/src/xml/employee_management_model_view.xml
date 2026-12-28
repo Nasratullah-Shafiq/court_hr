@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="egp_hr.EmbeddedEmployeeExperience" owl="1">
+    <div class="egp-embedded-experience-view">
+        <View
+            resModel="'hr.employee'"
+            type="'form'"
+            resId="props.employeeId"
+            display="{controlPanel: false}"
+            context="{
+                'form_view_ref': 'egp_hr.view_employee_experience_management'
+            }"
+        />
+    </div>
+</t>
+
+</templates>
+

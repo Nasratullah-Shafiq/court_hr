@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =====================================================
+         RECURSIVE EMPLOYEE NODE
+    ====================================================== -->
+
+    <template id="report_employee_hierarchy_node">
+
+        <t t-set="employee" t-value="node['employee']"/>
+
+        <div class="org-node">
+
+            <div class="employee-card">
+
+                <div class="employee-name">
+                    <span t-field="employee.name"/>
+                </div>
+
+                <div class="employee-job"
+                     t-if="employee.job_id">
+
+                    <span t-field="employee.job_id.name"/>
+
+                </div>
+
+                <div class="employee-department"
+                     t-if="employee.department_id">
+
+                    <span t-field="employee.department_id.name"/>
+
+                </div>
+
+            </div>
+
+            <t t-if="node['children']">
+
+                <div class="org-children">
+
+                    <t t-foreach="node['children']"
+                       t-as="child_node">
+
+                        <t t-call="egp_hr_org_structure.report_employee_hierarchy_node">
+                            <t t-set="node" t-value="child_node"/>
+                        </t>
+
+                    </t>
+
+                </div>
+
+            </t>
+
+        </div>
+
+    </template>
+
+
+    <!-- =====================================================
+         MAIN EMPLOYEE HIERARCHY REPORT
+    ====================================================== -->
+
+    <template id="report_employee_hierarchy">
+
+        <t t-call="web.html_container">
+
+            <t t-call="web.external_layout">
+
+                <div class="page">
+
+                    <style>
+
+                        .hierarchy-title {
+                            text-align: center;
+                            font-size: 22px;
+                            font-weight: bold;
+                            margin-bottom: 5px;
+                            color: #263B63;
+                        }
+
+                        .hierarchy-subtitle {
+                            text-align: center;
+                            font-size: 12px;
+                            margin-bottom: 20px;
+                            color: #555;
+                        }
+
+                        .hierarchy-summary {
+                            text-align: center;
+                            font-size: 11px;
+                            margin-bottom: 20px;
+                        }
+
+                        .org-tree {
+                            width: 100%;
+                            text-align: center;
+                            overflow: visible;
+                        }
+
+                        .org-node {
+                            display: inline-block;
+                            vertical-align: top;
+                            text-align: center;
+                            padding: 10px 5px 0 5px;
+                            position: relative;
+                        }
+
+                        .employee-card {
+                            display: inline-block;
+                            min-width: 150px;
+                            max-width: 190px;
+                            padding: 10px;
+                            border: 1px solid #263B63;
+                            border-radius: 6px;
+                            background: #f5f7fb;
+                            text-align: center;
+                            page-break-inside: avoid;
+                        }
+
+                        .employee-name {
+                            font-size: 12px;
+                            font-weight: bold;
+                            color: #263B63;
+                            margin-bottom: 5px;
+                        }
+
+                        .employee-job {
+                            font-size: 10px;
+                            color: #333;
+                            margin-bottom: 3px;
+                        }
+
+                        .employee-department {
+                            font-size: 9px;
+                            color: #666;
+                        }
+
+                        .org-children {
+                            display: flex;
+                            justify-content: center;
+                            align-items: flex-start;
+                            position: relative;
+                            padding-top: 20px;
+                        }
+
+                        .org-children > .org-node::before {
+                            content: "";
+                            position: absolute;
+                            top: 0;
+                            left: 50%;
+                            height: 20px;
+                            border-left: 1px solid #263B63;
+                        }
+
+                        .org-children::before {
+                            content: "";
+                            position: absolute;
+                            top: 0;
+                            left: 50%;
+                            width: 0;
+                            height: 10px;
+                            border-left: 1px solid #263B63;
+                        }
+
+                        .org-tree > .org-node {
+                            margin-bottom: 10px;
+                        }
+
+                        .hierarchy-root {
+                            display: flex;
+                            justify-content: center;
+                            flex-wrap: wrap;
+                            align-items: flex-start;
+                        }
+
+                    </style>
+
+
+                    <!-- REPORT HEADING -->
+
+                    <div class="hierarchy-title">
+                        Employee Organizational Hierarchy
+                    </div>
+
+                    <div class="hierarchy-subtitle">
+
+                        <span t-field="company.name"/>
+
+                    </div>
+
+                    <div class="hierarchy-summary">
+
+                        Total Employees:
+                        <strong>
+                            <span t-esc="employee_count"/>
+                        </strong>
+
+                        <span style="margin-left: 20px;">
+
+                            Generated:
+                            <span t-esc="time.strftime('%Y-%m-%d')"/>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- EMPLOYEE HIERARCHY -->
+
+                    <div class="org-tree">
+
+                        <div class="hierarchy-root">
+
+                            <t t-foreach="hierarchy" t-as="node">
+
+                                <t t-call="egp_hr_org_structure.report_employee_hierarchy_node"/>
+
+                            </t>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
