@@ -11,7 +11,7 @@
             <tree string="Employee Experiences">
                 <field name="employee_id"/>
                 <field name="organization_id"/>
-                <field name="job_id"/>
+                <field name="job_position_id"/>
                 <field name="grade_id"/>
                 <field name="step_id"/>
                 <field name="job_start_date"/>
@@ -51,7 +51,7 @@
 
                             <field name="organization_id"/>
                             <field name="organization_type"/>
-                            <field name="job_id"/>
+                            <field name="job_position_id"/>
                         </group>
                         <group>
 
@@ -60,6 +60,7 @@
                             <field name="department"/>
                             <field name="court_level"/>
                             <field name="province_id"/>
+                            <field name="district"/>
                         </group>
                     </group>
 
