@@ -20,7 +20,6 @@ class EmployeeRelative(models.Model):
                              tracking=True)
     department_id = fields.Many2one('hr.department', related='employee_id.department_id', string='Department',
                                     tracking=True)
-    
     father_name = fields.Char(
         string='Father Name',
         related='employee_id.father_name',
@@ -28,13 +27,14 @@ class EmployeeRelative(models.Model):
         readonly=True
     )
     
-
     grand_father_name = fields.Char(
         string='Grand Father Name',
         related='employee_id.grand_father_name',
         store=True,
         readonly=True
     )
+
+
 
     # =========================
     # Personal Information

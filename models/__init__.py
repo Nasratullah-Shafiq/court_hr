@@ -8,7 +8,6 @@ from . import egp_hr_travel
 from . import egp_hr_property
 from . import egp_hr_education
 from . import egp_hr_relatives
-from . import egp_hr_address
 from . import egp_hr_language
 from . import egp_hr_exam
 from . import egp_hr_training
