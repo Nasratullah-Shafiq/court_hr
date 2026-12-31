@@ -114,11 +114,11 @@
                     <field name="cartotech_number"
                            invisible="position_type != 'military'"/>
                 </xpath>
+                <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                    <attribute name="string">Mobile No</attribute>
+                </xpath>
                 <xpath expr="//field[@name='mobile_phone']" position="before">
-                    <!--                    <field name="english_name"/>-->
-                    <!--                    employment_reference_number-->
                     <field name="father_name" placeholder="Father Name"/>
-                    <!--                    <field name="english_father_name"/>-->
                     <field name="grand_father_name" placeholder="Grand Father Name"/>
                 </xpath>
                 <xpath expr="//field[@name='department_id']" position="before">
